@@ -168,6 +168,9 @@ section{padding-bottom:96px}
 }
 
 /* ---------- hero extras ---------- */
+#net{position:absolute;inset:0;width:100%;height:100%;animation:fade 2s .3s both}
+#hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 38% 46% at 50% 44%,var(--bg) 30%,transparent 100%);opacity:.92}
+#hero>*:not(#net){z-index:1}
 .orbit{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 70s linear infinite,fade 1.2s 1.3s both}
 .orbit.o2{animation:spin 100s linear infinite reverse,fade 1.2s 1.6s both}
 .orbit .o{position:absolute;left:0;top:0;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)))}
@@ -189,6 +192,45 @@ section{padding-bottom:96px}
 .down svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 8px}}
 @media(max-width:760px){.orbit{display:none}}
+
+/* ---------- photo ---------- */
+.avwrap{position:relative;width:148px;height:148px;display:grid;place-items:center;animation:pop .9s .15s cubic-bezier(.34,1.56,.64,1) both}
+#hero .avwrap .avatar{animation:none;width:136px;height:136px;background:var(--card)}
+.avring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--lg),transparent 30%,var(--dg) 55%,transparent 80%,var(--lg));animation:spin 6s linear infinite;-webkit-mask:radial-gradient(circle,transparent 66px,#000 67px);mask:radial-gradient(circle,transparent 66px,#000 67px)}
+.avatar img{object-fit:cover;object-position:50% 40%;animation:breathe 9s ease-in-out infinite alternate}
+#hero .avwrap .avatar{background:radial-gradient(circle at 35% 30%,#3d8592,#2c6975 60%,#1c4a53)}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.1)}}
+.pwrap{position:relative;flex:0 0 auto;width:min(340px,76vw);perspective:900px}
+.pwrap .portrait{width:100%;aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s;will-change:transform;background:radial-gradient(circle at 50% 35%,#3d8592,#2c6975 55%,#1c4a53);background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.4px),radial-gradient(circle at 50% 35%,#3d8592,#2c6975 55%,#1c4a53);background-size:18px 18px,100% 100%}
+.pwrap .portrait img{object-fit:contain;object-position:50% 100%;top:auto;height:92%}
+.pwrap .portrait img{transform:scale(1.15);transition:transform 2.4s var(--ease)}
+.pwrap.in .portrait img{transform:scale(1)}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.07) translate(-1.5%,-1%)}}
+.pwrap .portrait{clip-path:inset(100% 0 0 0 round 14px);transition:clip-path 1.4s var(--ease),transform .25s ease-out}
+.pwrap.in .portrait{clip-path:inset(0 0 0 0 round 14px)}
+.pwrap.rv{opacity:1;transform:none}
+.pframe{position:absolute;inset:0;border:2px solid var(--lg);border-radius:14px;transform:translate(18px,18px);opacity:0;transition:opacity .8s 1s,transform 1.2s 1s var(--ease)}
+.pwrap.in .pframe{opacity:.8;transform:translate(14px,14px)}
+.shine{position:absolute;inset:0;background:radial-gradient(circle at var(--sx,30%) var(--sy,20%),rgba(255,255,255,.28),transparent 45%);mix-blend-mode:soft-light;pointer-events:none;opacity:0;transition:opacity .3s}
+.pwrap:hover .shine{opacity:1}
+.ptag{position:absolute;left:-14px;bottom:28px;display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:0 12px 28px -10px rgba(0,0,0,.35);opacity:0;transform:translateX(-20px);transition:opacity .8s 1.4s,transform .8s 1.4s var(--ease);animation:float 5s 2.4s ease-in-out infinite}
+.ptag i{width:8px;height:8px;border-radius:50%;background:var(--lg);box-shadow:0 0 0 0 rgba(104,178,160,.6);animation:dot 2s infinite}
+.pwrap.in .ptag{opacity:1;transform:none}
+@keyframes float{50%{translate:0 -6px}}
+@media(max-width:760px){.pwrap{width:min(260px,70vw)}.ptag{left:-8px;bottom:18px}}
+
+/* ---------- benchmark ---------- */
+.bench{max-width:860px;width:100%;margin-top:60px;background:var(--card);border-radius:24px;padding:clamp(28px,4vw,48px);box-shadow:0 24px 50px -24px rgba(0,0,0,.3);border:1px solid var(--line);text-align:center}
+.bk{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dg);font-weight:700}
+.bk i{width:8px;height:8px;border-radius:50%;background:var(--lg);animation:dot 2s infinite}
+.bench h2{font-size:clamp(28px,3.6vw,44px);font-weight:600;line-height:1.15;margin:12px 0 14px}
+.bench p{margin:0 auto;max-width:620px;color:var(--gray);font-size:17px}
+.bstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:28px 0}
+.bstats span{background:var(--bg);border-radius:14px;padding:16px 10px;font-size:13px;color:var(--gray);line-height:1.3}
+.bstats b{display:block;font-size:clamp(20px,2.2vw,26px);color:var(--dg);font-weight:700;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.bbtn{display:inline-block;margin-top:4px;background:var(--lg);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:10px;transition:background .25s}
+.bbtn:hover{background:var(--dg)}
+@media(max-width:760px){.bstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ---------- theme toggle ---------- */
 .right{display:flex;align-items:center;gap:6px}
 .tog{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gray);display:grid;place-items:center;cursor:pointer;animation:slideR 1.4s var(--ease) both;transition:color .25s,border-color .25s}
@@ -234,8 +276,9 @@ html{transition:background-color .4s}
 
 <main>
 <section id="hero">
+<canvas id="net" aria-hidden="true"></canvas>
 <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><div class="orbit o1"><span class="o" style="--a:-20deg;--r:410px"><b><span style="--c:#3776ab">Python</span></b></span><span class="o" style="--a:52deg;--r:410px"><b><span style="--c:#4b9e8f">LangGraph</span></b></span><span class="o" style="--a:124deg;--r:410px"><b><span style="--c:#009688">FastAPI</span></b></span><span class="o" style="--a:196deg;--r:410px"><b><span style="--c:#4285f4">Vertex AI</span></b></span><span class="o" style="--a:268deg;--r:410px"><b><span style="--c:#2c6975">RAG</span></b></span></div><div class="orbit o2"><span class="o" style="--a:25deg;--r:540px"><b><span style="--c:#6b7280">Kafka</span></b></span><span class="o" style="--a:115deg;--r:540px"><b><span style="--c:#326ce5">Kubernetes</span></b></span><span class="o" style="--a:205deg;--r:540px"><b><span style="--c:#0194e2">MLflow</span></b></span><span class="o" style="--a:295deg;--r:540px"><b><span style="--c:#e25a1c">PySpark</span></b></span></div></div>
-<div class="avatar" aria-label="Charan Neelam">CN</div>
+<div class="avwrap"><i class="avring" aria-hidden="true"></i><div class="avatar"><img src="a/me-face.jpg" alt="Charan Neelam"></div></div>
 <p class="role">AI / ML Engineer</p>
 <h1 class="type"><span id="typed" aria-live="polite">Hi, I'm Charan Neelam</span><i class="caret" aria-hidden="true"></i></h1>
 <nav class="navbtns" aria-label="Sections"><a class="hbtn" href="#about">About</a><a class="hbtn" href="#experience">Experience</a><a class="hbtn" href="#skills">Skills</a><a class="hbtn" href="#projects">Projects</a></nav>
@@ -247,6 +290,7 @@ html{transition:background-color .4s}
 <h3 class="title">About</h3>
 <div class="about">
 <div class="portrait rv l"><span>CN</span><small>Charan Neelam · AI/ML Engineer</small></div>
+
 <div class="rv">
 <h4>Here's a <span class="ul">little</span> background</h4>
 <p>Hey 👋 I'm an AI/ML engineer at Capital One, where I build retrieval-augmented generation over 100,000+ enterprise documents and LangGraph agents that call tools, follow guardrails and pause for a person before anything important happens.</p>
@@ -274,6 +318,16 @@ html{transition:background-color .4s}
 <div class="parrows"><button id="pPrev" aria-label="Previous project">←</button><span class="pdots" id="pDots"></span><button id="pNext" aria-label="Next project">→</button><a class="allp" href="https://github.com/charanneelam123-dot?tab=repositories">All 17 projects ↗</a></div><span class="sr" id="pCount">1 / 6</span>
 </section>
 
+<section id="benchmark" class="shell" aria-labelledby="arxiv-title">
+<h3 class="title">Benchmark</h3>
+<div class="bench rv">
+<span class="bk"><i></i>Featured · independently measured</span>
+<h2 id="arxiv-title">Searching 50,000 arXiv abstracts</h2><p>I tested 14 retrieval setups using 256 paper titles. BM25 found the source paper in the top ten for 240 titles, with 6.32 ms p95 latency on my laptop.</p>
+<div class="bstats"><span><b>50,000</b>arXiv abstracts</span><span><b>14</b>retrieval setups</span><span><b>240 / 256</b>found in top 10 (BM25)</span><span><b>6.32 ms</b>p95 latency</span></div>
+<p><a class="bbtn" href="https://github.com/charanneelam123-dot/genai-eval-lab/blob/main/arxiv-retrieval/REPORT.md">Read the benchmark and compare the results →</a></p>
+</div>
+</section>
+
 <section id="contact">
 <h3 class="title">Contact</h3>
 <div class="contact rv">
@@ -290,10 +344,8 @@ html{transition:background-color .4s}
 </div>
 <p class="foot">© 2026 Charan Neelam</p>
 </section>
-<section class="shell" aria-labelledby="arxiv-title"><h2 id="arxiv-title">Searching 50,000 arXiv abstracts</h2><p>I tested 14 retrieval setups using 256 paper titles. BM25 found the source paper in the top ten for 240 titles, with 6.32 ms p95 latency on my laptop.</p><p><a href="https://github.com/charanneelam123-dot/genai-eval-lab/blob/main/arxiv-retrieval/REPORT.md">Read the benchmark and compare the results →</a></p></section>
-
 </main>
-<nav class="side" aria-label="Sections" id="side"><a href="#hero" aria-label="Top"></a><a href="#about" aria-label="About"></a><a href="#experience" aria-label="Experience"></a><a href="#skills" aria-label="Skills"></a><a href="#projects" aria-label="Projects"></a><a href="#contact" aria-label="Contact"></a></nav>
+<nav class="side" aria-label="Sections" id="side"><a href="#hero" aria-label="Top"></a><a href="#about" aria-label="About"></a><a href="#experience" aria-label="Experience"></a><a href="#skills" aria-label="Skills"></a><a href="#projects" aria-label="Projects"></a><a href="#benchmark" aria-label="Benchmark"></a><a href="#contact" aria-label="Contact"></a></nav>
 <a class="home" href="#hero" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg></a>
 
 <script>
@@ -340,6 +392,25 @@ slider.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault(
 // reveals
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.15});
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+// neural network background
+{const cv=document.getElementById('net'),x=cv.getContext('2d');let W,H,dpr,pts=[],mx=-1e4,my=-1e4,on=true;
+const col=()=>document.documentElement.dataset.theme==='dark'?[95,179,194]:[44,105,117];
+const init=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const n=Math.round(Math.min(110,W*H/11000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1+Math.random()*1.8,p:Math.random()*6.28}))};
+init();addEventListener('resize',init);
+const hero=document.getElementById('hero');hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hero.addEventListener('pointerleave',()=>{mx=my=-1e4});
+new IntersectionObserver(es=>{on=es[0].isIntersecting}).observe(cv);
+const D=150;
+const draw=t=>{x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);const [r,g,b]=col();
+ for(const p of pts){if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<140){p.x+=dx/d*.9;p.y+=dy/d*.9}}}
+ for(let i=0;i<pts.length;i++){const a=pts[i];for(let j=i+1;j<pts.length;j++){const c=pts[j],d=Math.hypot(a.x-c.x,a.y-c.y);if(d<D){x.strokeStyle=`rgba(${r},${g},${b},${(1-d/D)*.35})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(c.x,c.y);x.stroke()}}
+  const dm=Math.hypot(a.x-mx,a.y-my);if(dm<220){x.strokeStyle=`rgba(104,178,160,${(1-dm/220)*.7})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mx,my);x.stroke()}}
+ for(const p of pts){const tw=still?1:.6+.4*Math.sin(t/700+p.p);x.fillStyle=`rgba(${r},${g},${b},${.55*tw+.2})`;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
+ // travelling pulses along a few links
+};
+const loop=t=>{if(on)draw(t);if(!still)requestAnimationFrame(loop)};requestAnimationFrame(loop);
+document.getElementById('tog')&&document.getElementById('tog').addEventListener('click',()=>{if(still)requestAnimationFrame(draw)});}
+// portrait tilt
+{const w=document.getElementById('pwrap'),p=document.getElementById('portrait');if(w&&!still&&matchMedia('(hover:hover)').matches){w.addEventListener('pointermove',e=>{const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;p.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*12}deg)`;p.style.setProperty('--sx',x*100+'%');p.style.setProperty('--sy',y*100+'%')});w.addEventListener('pointerleave',()=>{p.style.transform=''})}}
 // theme toggle
 const tog=document.getElementById('tog');const setT=t=>{document.documentElement.dataset.theme=t;tog.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');try{localStorage.setItem('cn-theme',t)}catch(e){}};
 setT(document.documentElement.dataset.theme);tog.addEventListener('click',()=>setT(document.documentElement.dataset.theme==='dark'?'light':'dark'));
