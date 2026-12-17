@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charan Neelam, Résumé, AI/ML Engineer</title>
+<meta name="description" content="Résumé of Charan Neelam, AI/ML Engineer at Capital One. RAG systems and LangGraph agents that answer from real documents, cite their sources, and stop for a person before acting.">
+<link rel="canonical" href="https://charanneelam123-dot.github.io/resume.html">
+<meta name="theme-color" content="#000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="a/tokens.css">
+<link rel="stylesheet" href="a/chrome.css">
+<style>
+:root{
+  /* shared tokens: a/tokens.css */
+  --mute:var(--mute-l);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#1a1a1a;color:var(--bk);font-family:var(--disp);font-variation-settings:"wght" 420,"wdth" 100;line-height:1.38;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* screen header: .site-top in a/chrome.css (hidden in print) */
+@media screen{.site-top + .sheet{margin-top:1.25rem}}
+
+/* the sheet */
+.sheet{position:relative;background:var(--wh);max-width:8.5in;margin:0 auto 2rem;padding:.55in .6in .5in .72in;font-size:9.6pt}
+.sheet::before{content:"";position:absolute;left:.3in;top:.55in;bottom:.5in;width:4px;background:var(--ac)}
+header{display:grid;grid-template-columns:1fr auto;gap:.2rem 1.5rem;align-items:end;padding-bottom:.6rem;border-bottom:1.5px solid var(--bk)}
+h1{margin:0;font-weight:normal;text-transform:uppercase;font-size:27pt;line-height:.9;letter-spacing:-.005em;font-variation-settings:"wght" 900,"wdth" 72}
+.role{margin:.3rem 0 0;font-size:11.5pt;font-variation-settings:"wght" 620,"wdth" 90}
+.role b{font-weight:normal;color:var(--ac-ink);font-variation-settings:"wght" 760,"wdth" 90}
+.contact{list-style:none;margin:0;padding:0;text-align:right;font-family:var(--mono);font-size:9pt;line-height:1.55}
+.contact a{text-decoration:none}
+.contact a:hover{text-decoration:underline;text-decoration-color:var(--ac)}
+.summary{margin:.55rem 0 0;font-size:10.2pt;line-height:1.35;font-variation-settings:"wght" 480,"wdth" 94;max-width:62ch}
+
+h2{margin:.85rem 0 .35rem;font-family:var(--mono);font-size:9pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem}
+h2::after{content:"";flex:1;height:1px;background:#bdbdbd}
+.job{margin:0 0 .5rem}
+.job-h{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+h3{margin:0;font-weight:normal;font-size:10.6pt;font-variation-settings:"wght" 760,"wdth" 88}
+h3 span{font-variation-settings:"wght" 460,"wdth" 92}
+.when{font-family:var(--mono);font-size:9pt;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+ul.pts{margin:.2rem 0 0;padding-left:1.05rem}
+ul.pts li{margin:.08rem 0}
+ul.pts li::marker{color:var(--ac-ink)}
+.k{font-weight:normal;font-variation-settings:"wght" 740,"wdth" 88}
+.note{margin:.15rem 0 0;color:var(--mute);font-variation-settings:"wght" 420,"wdth" 94}
+
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.3rem;margin:0;padding:0;list-style:none}
+.projects li{line-height:1.32}
+.projects b{font-weight:normal;font-variation-settings:"wght" 740,"wdth" 88}
+.projects .st{display:block;font-family:var(--mono);font-size:9pt;color:var(--mute);margin-top:.08rem}
+.projects a{text-decoration:none}
+.projects a:hover b{text-decoration:underline;text-decoration-color:var(--ac)}
+.lead{margin:0 0 .4rem;color:var(--mute)}
+
+dl.skills{display:grid;grid-template-columns:max-content 1fr;gap:.18rem 1rem;margin:0}
+dl.skills dt{font-variation-settings:"wght" 700,"wdth" 88}
+dl.skills dd{margin:0}
+
+.edu{display:grid;gap:.25rem}
+
+@media (max-width:640px){
+  .sheet{padding:1.4rem 1.1rem 1.4rem 1.6rem;font-size:10.5pt;margin-bottom:0}
+  .sheet::before{left:.6rem;top:1.4rem;bottom:1.4rem}
+  header{grid-template-columns:1fr}
+  h1{font-size:2.3rem}
+  .contact{text-align:left;font-size:.78rem}
+  .contact li a,.projects a{display:inline-flex;align-items:center;min-height:44px}
+  .projects{grid-template-columns:1fr}
+  .job-h{flex-direction:column;gap:0}
+  dl.skills{grid-template-columns:1fr}
+  dl.skills dd{margin-bottom:.3rem}
+  .site-top + .sheet{margin-top:0}
+}
+
+@page{size:letter;margin:0}
+@media print{
+  body{background:#fff}
+  .bar{display:none}
+  .sheet{max-width:none;width:8.5in;height:11in;margin:0;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{text-decoration:none}
+  .contact,h2,.when{font-size:8.3pt}   /* print keeps the one-page sheet; screen uses 9pt (12px) */
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="site-top on-dark">
+  <a class="st-name" href="./">Charan Neelam</a>
+  <span class="st-lab">One-page résumé</span>
+  <a class="btn st-cta" href="resume.pdf" download="Charan-Neelam-Resume.pdf">Résumé<span class="st-hm"> (PDF)</span></a>
+</header>
+
+<main class="sheet">
+  <header>
+    <div>
+      <h1>Charan Neelam</h1>
+      <p class="role"><b>AI/ML Engineer</b>, Capital One</p>
+    </div>
+    <ul class="contact" aria-label="Contact">
+      <li><a href="mailto:ncharan1199@gmail.com">ncharan1199@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/charanneelam">linkedin.com/in/charanneelam</a></li>
+      <li><a href="https://github.com/charanneelam123-dot">github.com/charanneelam123-dot</a></li>
+      <li><a href="https://charanneelam123-dot.github.io/">charanneelam123-dot.github.io</a></li>
+    </ul>
+  </header>
+  <p class="summary">I build RAG systems and LangGraph agents that answer from real documents, cite their sources, and stop for a person before acting.</p>
+
+  <section aria-labelledby="h-exp">
+    <h2 id="h-exp">Experience</h2>
+    <div class="job">
+      <div class="job-h"><h3>AI/ML Engineer<span>, Capital One</span></h3><span class="when">2025 to now</span></div>
+      <ul class="pts">
+        <li>RAG over 100K+ documents on Vertex AI, about 92% relevance, answers in under 2 seconds.</li>
+        <li>10+ LangGraph workflows.</li>
+        <li>FastAPI services on Kubernetes at 5K+ requests per second and 99.9% availability.</li>
+        <li>Service latency cut from 450 ms to 180 ms.</li>
+        <li>PySpark, Kafka and Delta Lake pipelines over 1 TB.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-h"><h3>Python and backend engineer<span>, XIMAX Automation</span></h3><span class="when">2020 to 2023</span></div>
+      <ul class="pts">
+        <li>Built 15+ REST endpoints and services.</li>
+        <li>Made PostgreSQL and MongoDB queries about 30% faster.</li>
+        <li>Raised test coverage to about 80% with CI/CD.</li>
+        <li>Resolved 30+ production issues.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-proj">
+    <h2 id="h-proj">Projects</h2>
+    <p class="lead">Seven featured open-source projects:</p>
+    <ul class="projects">
+      <li><a href="https://github.com/charanneelam123-dot/enterprise-agentic-platform"><b>Agentic Platform</b></a>: ten LangGraph workflows that checkpoint before human review and refuse to run the same decision twice.<span class="st">LangGraph, FastAPI, SQLite, live demo</span></li>
+      <li><a href="https://github.com/charanneelam123-dot/financial-document-intelligence"><b>Financial Document Intelligence</b></a>: filtered retrieval and reranking over company disclosures, with the source behind every answer.<span class="st">FastAPI, TF-IDF, reranking, live demo</span></li>
+      <li><a href="https://github.com/charanneelam123-dot/incident-room"><b>Incident Room</b></a>: an agent investigates a simulated outage. Every finding cites a real log line or metric, and an operator approves the fix.<span class="st">Python, tool calling, 29 tests</span></li>
+      <li><a href="https://github.com/charanneelam123-dot/realtime-fraud-detection"><b>Real-Time Fraud Detection</b></a>: XGBoost on a time-ordered split, with the threshold chosen by F2 score and retries never counted twice.<span class="st">XGBoost, FastAPI, MLflow, live demo</span></li>
+      <li><a href="https://github.com/charanneelam123-dot/llm-evaluation-mlops"><b>LLM Evaluation and MLOps</b></a>: two prompts, 40 questions and 80 real Llama 3.2 calls, scored on answer and citation together.<span class="st">Llama 3.2, Ollama, MLflow, OpenTelemetry</span></li>
+      <li><a href="https://github.com/charanneelam123-dot/what-changed"><b>What Changed?</b></a>: puts each edit to an agreement beside the original clause and keeps the source line numbers.<span class="st">Python, 37 tests</span></li>
+      <li><a href="https://github.com/charanneelam123-dot/agentlab"><b>AgentLab</b></a>: can a small local model pick the right Python patch? Writing a fix, Llama 3.2 fixed 0 of 10 broken functions; ranking candidate edits, 6 of 10, against 2 for the first available edit.<span class="st">LangGraph, Ollama, WebAssembly, FastAPI</span></li>
+    </ul>
+    <ul class="pts">
+      <li><b class="k">Retrieval benchmark:</b> 14 retrieval setups compared over 50,000 arXiv abstracts, measuring recall in the top ten and latency; 240 of 256 queries hit, 6.32 ms p95 latency.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <dl class="skills">
+      <dt>Retrieval and RAG</dt><dd>Vertex AI, BM25, TF-IDF, reranking, citations</dd>
+      <dt>Agents</dt><dd>LangGraph, tool calling, human-in-the-loop checkpoints</dd>
+      <dt>Backend and serving</dt><dd>Python, FastAPI, Kubernetes, PostgreSQL, MongoDB, CI/CD</dd>
+      <dt>Data pipelines</dt><dd>PySpark, Kafka, Delta Lake</dd>
+      <dt>ML and evaluation</dt><dd>XGBoost, MLflow, Ollama, Llama 3.2, OpenTelemetry</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="h-edu">
+    <h2 id="h-edu">Education</h2>
+    <div class="edu">
+      <div class="job-h"><h3>M.S. Computer Science<span>, University of South Dakota</span></h3><span class="when">2023 to 2025</span></div>
+      <div class="job-h"><h3>B.Tech, Electrical and Electronics Engineering</h3><span class="when">2017 to 2021</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

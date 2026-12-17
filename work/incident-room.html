@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Room by Charan Neelam</title>
+<meta name="description" content="An agent investigates a simulated outage. Every finding cites a real log line or metric, and an operator approves the fix.">
+<link rel="canonical" href="https://charanneelam123-dot.github.io/work/incident-room.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Incident Room by Charan Neelam">
+<meta property="og:description" content="An agent investigates a simulated outage. Every finding cites a real log line or metric, and an operator approves the fix.">
+<meta property="og:url" content="https://charanneelam123-dot.github.io/work/incident-room.html">
+<meta property="og:image" content="https://charanneelam123-dot.github.io/a/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<script>(function(){var d=document.documentElement;d.classList.add(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'rm':'js');window.addEventListener('pagereveal',function(e){if(e.viewTransition){e.viewTransition.ready.catch(function(){});e.viewTransition.finished.catch(function(){});if(e.viewTransition.updateCallbackDone)e.viewTransition.updateCallbackDone.catch(function(){});}d.__pr=e.viewTransition?'vt':'plain';},{once:true});})();</script>
+<link rel="stylesheet" href="../a/tokens.css">
+<link rel="stylesheet" href="../a/chrome.css">
+<link rel="stylesheet" href="work.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wipe" aria-hidden="true"><i></i><b></b></div>
+
+<header class="site-top">
+  <a class="st-name" href="../" data-wipe>Charan Neelam</a>
+  <a class="st-back" href="../#projects" data-wipe><span aria-hidden="true">&larr;</span><span><span class="st-hm">Back to </span>projects</span></a>
+  <span class="count" role="img" aria-label="Project 3 of 7"><b>03</b>/07</span>
+  <a class="btn st-cta" href="../resume.pdf" download="Charan-Neelam-Resume.pdf">Résumé<span class="st-hm"> (PDF)</span></a>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero light" aria-labelledby="ttl">
+    <p class="h-idx mono"><span class="n">Project 03</span><span>Agents</span></p>
+    <h1 class="title" id="ttl"><span class="wd">Incident</span> <span class="wd">Room</span></h1>
+    <div class="h-bot">
+      <p class="sum">An agent investigates a simulated outage. Every finding cites a real log line or metric, and an operator approves the fix.</p>
+      <a class="cue mono" href="#problem">Read<i aria-hidden="true"></i></a>
+    </div>
+    <p class="h-meta mono"><a href="https://github.com/charanneelam123-dot/incident-room" target="_blank" rel="noopener">Code ↗<span class="sr-only"> (opens in a new tab)</span></a><a href="../resume.pdf">Résumé (PDF)</a></p>
+  </section>
+
+  <section class="sec dark prob" id="problem" aria-labelledby="h-prob">
+    <div class="sec-h"><span class="mono" aria-hidden="true">01</span><h2 class="sec-t" id="h-prob">The problem</h2></div>
+    <p data-rv>During an outage, a confident guess can send people the wrong way. In this simulation the agent <em>may only report what it can point to</em>.</p>
+  </section>
+
+  <section class="sec light how" id="how" aria-labelledby="h-how">
+    <div class="sec-h"><span class="mono" aria-hidden="true">02</span><h2 class="sec-t" id="h-how">How it works</h2></div>
+    <div class="how-grid">
+      <div>
+        <figure class="pv" data-viz="incident" style="view-transition-name:pv-incident-room" role="img" aria-label="Animated diagram: log lines stream in while a metric spikes, one error line is highlighted, a finding cites that log line, and an operator approves the fix."><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><clipPath id="pv-clip-log"><rect x="20" y="54" width="270" height="222"/></clipPath></defs><text x="20" y="34" class="m">Logs</text><rect class="s" x="20" y="44" width="270" height="232"/><g clip-path="url(#pv-clip-log)"><g class="lg" transform="translate(0 -96)"><text x="30" y="70">Info</text><rect class="f m" x="96" y="63" width="120" height="6"/><text x="30" y="94">Info</text><rect class="f m" x="96" y="87" width="150" height="6"/><text x="30" y="118">Warn</text><rect class="f m" x="96" y="111" width="96" height="6"/><text x="30" y="142">Info</text><rect class="f m" x="96" y="135" width="140" height="6"/><text x="30" y="166">Info</text><rect class="f m" x="96" y="159" width="110" height="6"/><text x="30" y="190">Info</text><rect class="f m" x="96" y="183" width="160" height="6"/><text x="30" y="214">Warn</text><rect class="f m" x="96" y="207" width="130" height="6"/><text x="30" y="238">Info</text><rect class="f m" x="96" y="231" width="104" height="6"/><text x="30" y="262">Info</text><rect class="f m" x="96" y="255" width="150" height="6"/><text x="30" y="286" class="r">Error</text><rect class="f " x="96" y="279" width="140" height="6"/><text x="30" y="310">Info</text><rect class="f m" x="96" y="303" width="90" height="6"/><text x="30" y="334">Info</text><rect class="f m" x="96" y="327" width="126" height="6"/><rect class="s r hl" x="25" y="272" width="260" height="20"/></g></g><text x="310" y="58" class="m">Metric</text><polyline class="s mt" points="310,104 330,102 350,104 370,100 390,102 410,98 425,72 440,96 460,98"/><line class="s m" x1="310" y1="112" x2="460" y2="112"/><line class="s r cn" x1="290" y1="186" x2="310" y2="186"/><g class="card"><rect class="s" x="310" y="156" width="150" height="56"/><text x="320" y="176">Finding</text><text x="320" y="200" class="r">Cites log</text></g><rect class="s" x="310" y="232" width="18" height="18"/><polyline class="s r ok" points="313,241 318,246 326,235"/><text x="334" y="245" class="m">Operator</text><text x="334" y="267">approves fix</text></svg></figure>
+      </div>
+      <ol class="steps" aria-label="Steps">
+        <li><span class="sn mono">01</span><h3>Logs and metrics</h3><p>Log lines stream in from a simulated outage while a metric spikes.</p></li>
+        <li><span class="sn mono">02</span><h3>Investigate</h3><p>The agent works through tool calls and singles out the error line.</p></li>
+        <li><span class="sn mono">03</span><h3>Cite</h3><p>Every finding cites a real log line or metric.</p></li>
+        <li><span class="sn mono">04</span><h3>Operator approves</h3><p>An operator approves the fix.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec dark" id="facts" aria-labelledby="h-facts">
+    <div class="sec-h"><span class="mono" aria-hidden="true">03</span><h2 class="sec-t" id="h-facts">Built and proven</h2></div>
+    <div class="facts">
+      <div data-rv><h3 class="mono">Built with</h3><ul class="chips"><li>Python</li><li>Tool calling</li></ul></div>
+      <div data-rv><h3 class="mono">Proof</h3><ul class="proof"><li><span class="pf-v"><span data-count="29">29</span><a class="cite" href="https://github.com/charanneelam123-dot/incident-room" target="_blank" rel="noopener" aria-label="Source 1: incident-room repository on GitHub">[1]</a></span><span class="pf-l">tests in the repository</span></li></ul></div>
+      <div data-rv><h3 class="mono">Links</h3><p class="lnks"><a href="https://github.com/charanneelam123-dot/incident-room" target="_blank" rel="noopener"><span class="lk-t">Code</span><span class="lk-s mono">github.com/charanneelam123-dot/incident-room<span class="sr-only"> (opens in a new tab)</span></span></a></p></div>
+    </div>
+    <ol class="srcs" aria-label="Sources"><li><span class="mono">[1]</span><span>Code: <a href="https://github.com/charanneelam123-dot/incident-room" target="_blank" rel="noopener">github.com/charanneelam123-dot/incident-room</a></span></li></ol>
+  </section>
+</main>
+
+<footer class="pn accent">
+  <nav class="pn-grid" aria-label="More projects">
+    <a class="pn-l" href="financial-document-intelligence.html" data-wipe><span class="mono">Previous, 02</span><span class="pn-t">Financial Document Intelligence</span></a>
+    <a class="pn-all mono" href="../#projects" data-wipe>All projects</a>
+    <a class="pn-l nx" href="fraud-detection.html" data-wipe><span class="mono">Next, 04</span><span class="pn-t">Real-Time Fraud Detection</span></a>
+  </nav>
+  <p class="foot mono"><span>Charan Neelam, AI/ML Engineer at Capital One</span><span>17 open-source projects on GitHub</span></p>
+</footer>
+
+<script src="../a/vendor/gsap.min.js"></script>
+<script src="../a/vendor/ScrollTrigger.min.js"></script>
+<script src="../a/vendor/SplitText.min.js"></script>
+<script src="../a/vendor/DrawSVGPlugin.min.js"></script>
+<script src="work.js"></script>
+</body>
+</html>

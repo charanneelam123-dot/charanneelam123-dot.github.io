@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Document Intelligence by Charan Neelam</title>
+<meta name="description" content="Filtered retrieval and reranking over company disclosures, with the source behind every answer.">
+<link rel="canonical" href="https://charanneelam123-dot.github.io/work/financial-document-intelligence.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Financial Document Intelligence by Charan Neelam">
+<meta property="og:description" content="Filtered retrieval and reranking over company disclosures, with the source behind every answer.">
+<meta property="og:url" content="https://charanneelam123-dot.github.io/work/financial-document-intelligence.html">
+<meta property="og:image" content="https://charanneelam123-dot.github.io/a/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<script>(function(){var d=document.documentElement;d.classList.add(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'rm':'js');window.addEventListener('pagereveal',function(e){if(e.viewTransition){e.viewTransition.ready.catch(function(){});e.viewTransition.finished.catch(function(){});if(e.viewTransition.updateCallbackDone)e.viewTransition.updateCallbackDone.catch(function(){});}d.__pr=e.viewTransition?'vt':'plain';},{once:true});})();</script>
+<link rel="stylesheet" href="../a/tokens.css">
+<link rel="stylesheet" href="../a/chrome.css">
+<link rel="stylesheet" href="work.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wipe" aria-hidden="true"><i></i><b></b></div>
+
+<header class="site-top">
+  <a class="st-name" href="../" data-wipe>Charan Neelam</a>
+  <a class="st-back" href="../#projects" data-wipe><span aria-hidden="true">&larr;</span><span><span class="st-hm">Back to </span>projects</span></a>
+  <span class="count" role="img" aria-label="Project 2 of 7"><b>02</b>/07</span>
+  <a class="btn st-cta" href="../resume.pdf" download="Charan-Neelam-Resume.pdf">Résumé<span class="st-hm"> (PDF)</span></a>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero light" aria-labelledby="ttl">
+    <p class="h-idx mono"><span class="n">Project 02</span><span>Retrieval</span></p>
+    <h1 class="title" id="ttl"><span class="wd">Financial</span> <span class="wd">Document</span> <span class="wd">Intelligence</span></h1>
+    <div class="h-bot">
+      <p class="sum">Filtered retrieval and reranking over company disclosures, with the source behind every answer.</p>
+      <a class="cue mono" href="#problem">Read<i aria-hidden="true"></i></a>
+    </div>
+    <p class="h-meta mono"><a href="https://github.com/charanneelam123-dot/financial-document-intelligence" target="_blank" rel="noopener">Code ↗<span class="sr-only"> (opens in a new tab)</span></a><a href="https://financial-document-intelligence-o3k2.onrender.com" target="_blank" rel="noopener" data-demo>Live demo ↗<span class="sr-only"> (opens in a new tab)</span></a><a href="../resume.pdf">Résumé (PDF)</a><span class="demo-st" role="status"></span></p>
+  </section>
+
+  <section class="sec dark prob" id="problem" aria-labelledby="h-prob">
+    <div class="sec-h"><span class="mono" aria-hidden="true">01</span><h2 class="sec-t" id="h-prob">The problem</h2></div>
+    <p data-rv>An answer about a company is only as useful as the document behind it. Here <em>every answer carries its source</em>, so it can be checked.</p>
+  </section>
+
+  <section class="sec light how" id="how" aria-labelledby="h-how">
+    <div class="sec-h"><span class="mono" aria-hidden="true">02</span><h2 class="sec-t" id="h-how">How it works</h2></div>
+    <div class="how-grid">
+      <div>
+        <figure class="pv" data-viz="findoc" style="view-transition-name:pv-financial-document-intelligence" role="img" aria-label="Animated diagram: a query filters company disclosures, ranks them with TF-IDF and reranking, and each answer line carries a red citation matching the disclosure excerpt it came from."><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><rect class="s" x="20" y="18" width="440" height="34"/><text x="32" y="40" class="r">Query</text><rect class="qb f m" x="100" y="31" width="200" height="8"/><g class="doc"><rect class="s" x="20" y="76" width="150" height="62"/><text x="30" y="95">Disclosure</text><rect class="f m" x="30" y="106" width="118" height="6"/><rect class="f m" x="30" y="119" width="84" height="6"/><rect class="s r exo" x="26.5" y="102.5" width="125" height="13"/><text x="162" y="132" text-anchor="end" class="r tg">[1]</text></g><g class="doc" style="opacity:.55"><rect class="s" x="20" y="148" width="150" height="62"/><text x="30" y="167">Disclosure</text><rect class="f m" x="30" y="178" width="118" height="6"/><rect class="f m" x="30" y="191" width="84" height="6"/></g><g class="doc"><rect class="s" x="20" y="220" width="150" height="62"/><text x="30" y="239">Disclosure</text><rect class="f m" x="30" y="250" width="118" height="6"/><rect class="f m" x="30" y="263" width="84" height="6"/><rect class="s r exo" x="26.5" y="246.5" width="125" height="13"/><text x="162" y="276" text-anchor="end" class="r tg">[2]</text></g><rect class="s mk" x="186" y="99" width="9" height="9"/><text x="202" y="108">Filter</text><rect class="s mk" x="186" y="163" width="9" height="9"/><text x="202" y="172">TF-IDF</text><rect class="s mk" x="186" y="227" width="9" height="9"/><text x="202" y="236">Rerank</text><line class="s m" x1="190.5" y1="112" x2="190.5" y2="160"/><line class="s m" x1="190.5" y1="176" x2="190.5" y2="224"/><text x="290" y="96">Answer</text><rect class="f al" x="290" y="117" width="110" height="7"/><text x="408" y="124" class="r ct">[1]</text><rect class="f al" x="290" y="161" width="92" height="7"/><text x="390" y="168" class="r ct">[2]</text><rect class="f al" x="290" y="205" width="118" height="7"/><text x="416" y="212" class="r ct">[1]</text></svg></figure>
+      </div>
+      <ol class="steps" aria-label="Steps">
+        <li><span class="sn mono">01</span><h3>Query</h3><p>A question comes in as a query.</p></li>
+        <li><span class="sn mono">02</span><h3>Filter</h3><p>Retrieval is filtered to the company disclosures that apply.</p></li>
+        <li><span class="sn mono">03</span><h3>TF-IDF and rerank</h3><p>TF-IDF finds candidate passages and a reranking step puts them in order.</p></li>
+        <li><span class="sn mono">04</span><h3>Cite</h3><p>Each line of the answer carries a red citation that matches the disclosure excerpt it came from.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec dark" id="facts" aria-labelledby="h-facts">
+    <div class="sec-h"><span class="mono" aria-hidden="true">03</span><h2 class="sec-t" id="h-facts">Built and proven</h2></div>
+    <div class="facts">
+      <div data-rv><h3 class="mono">Built with</h3><ul class="chips"><li>FastAPI</li><li>TF-IDF</li><li>Reranking</li></ul></div>
+      <div data-rv><h3 class="mono">Proof</h3><ul class="proof"><li><span class="pf-v txt"><span>Live demo</span><a class="cite" href="https://financial-document-intelligence-o3k2.onrender.com" target="_blank" rel="noopener" aria-label="Source 2: live demo of Financial Document Intelligence">[2]</a></span><span class="pf-l">Filtered retrieval and reranking over company disclosures</span></li><li><span class="pf-v txt"><span>Every answer</span><a class="cite" href="https://github.com/charanneelam123-dot/financial-document-intelligence" target="_blank" rel="noopener" aria-label="Source 1: financial-document-intelligence repository on GitHub">[1]</a></span><span class="pf-l">comes with the source behind it</span></li></ul></div>
+      <div data-rv><h3 class="mono">Links</h3><p class="lnks"><a href="https://github.com/charanneelam123-dot/financial-document-intelligence" target="_blank" rel="noopener"><span class="lk-t">Code</span><span class="lk-s mono">github.com/charanneelam123-dot/financial-document-intelligence<span class="sr-only"> (opens in a new tab)</span></span></a><a href="https://financial-document-intelligence-o3k2.onrender.com" target="_blank" rel="noopener"><span class="lk-t">Live demo</span><span class="lk-s mono">financial-document-intelligence-o3k2.onrender.com<span class="sr-only"> (opens in a new tab)</span></span></a></p></div>
+    </div>
+    <ol class="srcs" aria-label="Sources"><li><span class="mono">[1]</span><span>Code: <a href="https://github.com/charanneelam123-dot/financial-document-intelligence" target="_blank" rel="noopener">github.com/charanneelam123-dot/financial-document-intelligence</a></span></li><li><span class="mono">[2]</span><span>Live demo: <a href="https://financial-document-intelligence-o3k2.onrender.com" target="_blank" rel="noopener">financial-document-intelligence-o3k2.onrender.com</a></span></li></ol>
+  </section>
+</main>
+
+<footer class="pn accent">
+  <nav class="pn-grid" aria-label="More projects">
+    <a class="pn-l" href="agentic-platform.html" data-wipe><span class="mono">Previous, 01</span><span class="pn-t">Agentic Platform</span></a>
+    <a class="pn-all mono" href="../#projects" data-wipe>All projects</a>
+    <a class="pn-l nx" href="incident-room.html" data-wipe><span class="mono">Next, 03</span><span class="pn-t">Incident Room</span></a>
+  </nav>
+  <p class="foot mono"><span>Charan Neelam, AI/ML Engineer at Capital One</span><span>17 open-source projects on GitHub</span></p>
+</footer>
+
+<script src="../a/vendor/gsap.min.js"></script>
+<script src="../a/vendor/ScrollTrigger.min.js"></script>
+<script src="../a/vendor/SplitText.min.js"></script>
+<script src="../a/vendor/DrawSVGPlugin.min.js"></script>
+<script src="work.js"></script>
+</body>
+</html>

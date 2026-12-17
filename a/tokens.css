@@ -1,0 +1,30 @@
+/* Shared design tokens. Canonical source: the :root block of v26.html.
+   Link this before a page's own styles; pages override only what is truly page-specific. */
+:root{
+  /* colour */
+  --bk:#000;--wh:#fff;
+  --ac:#ff2b2b;          /* fills, large graphics, text on black */
+  --ac-ink:#d10f0f;      /* red text on white (5.6:1) */
+  --mute-l:#4d4d4d;      /* muted text on white */
+  --mute-d:#a6a6a6;      /* muted text on black */
+  --mute-d2:#8c8c8c;     /* quieter muted text on black, large sizes only */
+  --rule-d:#3d3d3d;      /* hairlines on black */
+  /* type */
+  --disp:"Roboto Flex","Arial Narrow",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --mono-s:.78rem;                         /* the one mono size */
+  --lab:clamp(1.05rem,1.45vw,1.4rem);      /* label / body size */
+  --lab-l:clamp(1.25rem,2vw,1.9rem);       /* large label (lede, descriptions) */
+  --m:clamp(2.6rem,5.4vw,6rem);            /* display tier M */
+  /* space */
+  --pad:4vw;
+  --sec:clamp(4.5rem,13vh,9rem);
+  /* motion */
+  --e-out:cubic-bezier(.16,1,.3,1);
+  --e-gate:cubic-bezier(.76,0,.24,1);
+  --t-hover:.15s;
+  /* focus: 3px ring, 3px offset; colour follows the surface via --focus */
+  --focus-w:3px;
+  --focus-off:3px;
+}
+:focus-visible{outline:var(--focus-w) solid var(--focus,var(--ac-ink));outline-offset:var(--focus-off)}

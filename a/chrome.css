@@ -1,0 +1,65 @@
+/* Shared chrome for the secondary pages: one header, one button, one text link.
+   Link after a/tokens.css and before page styles. index.html does not use this file. */
+:root{--chrome-h:4rem;--chrome-pad:clamp(1.1rem,4vw,4rem)}
+
+/* ============ HEADER ============
+   <header class="site-top"> name | context label or back link | one boxed CTA
+   Light by default; add .on-dark on a black page. */
+.site-top{
+  position:sticky;top:0;z-index:600;
+  box-sizing:border-box;height:var(--chrome-h);
+  display:flex;align-items:center;gap:1.6rem;
+  margin:0;padding:0 var(--chrome-pad);
+  background:var(--wh);color:var(--bk);
+  border-bottom:1px solid var(--bk);
+  font-family:var(--mono);font-size:var(--mono-s);font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;
+  --focus:var(--ac-ink);--st-hi:var(--ac-ink);
+}
+.site-top.on-dark{background:var(--bk);color:var(--wh);border-bottom-color:var(--rule-d);--focus:var(--ac);--st-hi:var(--ac)}
+.site-top a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.5em;min-height:44px;position:relative}
+.site-top .btn{min-height:48px}
+.site-top .st-name{margin-right:auto}
+.site-top .st-name:hover,.site-top .st-back:hover{color:var(--st-hi)}
+.site-top .st-back::after{content:"";position:absolute;left:0;right:0;bottom:.6rem;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform var(--t-hover) var(--e-gate)}
+.site-top .st-back:hover::after{transform:scaleX(1);transform-origin:left}
+.site-top .st-lab{color:var(--mute-l)}
+.site-top.on-dark .st-lab{color:var(--mute-d)}
+.site-top .count b{font-weight:700}
+.st-hm{display:inline}
+
+@media (max-width:640px){
+  :root{--chrome-h:3.75rem;--chrome-pad:1.1rem}
+  .site-top{gap:1rem}
+  .site-top .st-lab{display:none}
+  .site-top .st-cta{padding:0 .8rem}
+  /* visually hidden on phones, still read aloud */
+  .st-hm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:360px){.site-top{gap:.7rem}}
+@media print{.site-top{display:none}}
+
+/* ============ BUTTON ============
+   .btn = 1px outlined secondary; .btn-pri = solid primary (black on light, white on dark).
+   Square, mono uppercase, 48px. Red only on hover and keyboard focus. */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  box-sizing:border-box;min-height:48px;padding:0 1.15rem;margin:0;
+  font-family:var(--mono);font-size:var(--mono-s);font-weight:600;letter-spacing:.05em;text-transform:uppercase;line-height:1.1;
+  text-decoration:none;white-space:nowrap;
+  border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;cursor:pointer;
+  transition:background-color var(--t-hover) var(--e-out),color var(--t-hover) var(--e-out),border-color var(--t-hover) var(--e-out);
+}
+.btn-pri{background:var(--bk);border-color:var(--bk);color:var(--wh)}
+.on-dark .btn-pri,.dark .btn-pri,.btn-pri.on-dark{background:var(--wh);border-color:var(--wh);color:var(--bk)}
+.btn:hover,.btn:focus-visible{background:var(--ac);border-color:var(--ac);color:var(--bk)}
+
+/* ============ TEXT LINK ============ */
+.tl{color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.25em;transition:color var(--t-hover) var(--e-out)}
+.tl:hover{color:var(--ac-ink);text-decoration-thickness:2px}
+.on-dark .tl:hover,.dark .tl:hover{color:var(--ac)}
+
+/* headings: no orphans or widows */
+h1,h2,h3{text-wrap:balance}
+
+@media (prefers-reduced-motion:reduce){.site-top *,.btn,.tl{transition:none}}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match a job description to Charan Neelam’s work</title>
+<meta name="description" content="Paste a job description and see, line by line, which requirements Charan Neelam's portfolio has evidence for, quoted word for word. Runs in your browser; the text is not sent anywhere.">
+<link rel="canonical" href="https://charanneelam123-dot.github.io/jd.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://charanneelam123-dot.github.io/jd.html">
+<meta property="og:site_name" content="Charan Neelam">
+<meta property="og:title" content="Match a job description to Charan Neelam's work">
+<meta property="og:description" content="Paste a job description. Each requirement gets the closest passage from his portfolio, quoted word for word, or an honest &quot;not claimed on this site&quot;.">
+<meta property="og:image" content="https://charanneelam123-dot.github.io/a/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Charan Neelam, AI/ML Engineer at Capital One, in large black type on white with a red line that stops at a checkpoint.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Match a job description to Charan Neelam's work">
+<meta name="twitter:description" content="Paste a job description. Each requirement gets the closest passage from his portfolio, quoted word for word, or an honest &quot;not claimed on this site&quot;.">
+<meta name="twitter:image" content="https://charanneelam123-dot.github.io/a/og-card.png">
+<meta name="theme-color" content="#fff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="a/tokens.css">
+<link rel="stylesheet" href="a/chrome.css">
+<style>
+:root{
+  /* shared tokens: a/tokens.css. Page-specific only: */
+  --mute:var(--mute-l);--rule:#000;--soft:#d9d9d9;
+  --pad:clamp(1.1rem,4vw,4rem);   /* floor keeps phone margins usable */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--wh);color:var(--bk);font-family:var(--disp);font-variation-settings:"wght" 420,"wdth" 100;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:var(--mono-s);letter-spacing:.05em;text-transform:uppercase;font-weight:600;font-variant-numeric:tabular-nums}
+
+main{display:flex;flex-direction:column;gap:clamp(1.2rem,3vh,2.4rem);padding:clamp(1.2rem,4vh,2.6rem) var(--pad) clamp(2rem,6vh,4rem);max-width:1440px;margin:0 auto}
+
+h1{margin:0;font-weight:normal;text-transform:uppercase;font-size:clamp(2.6rem,8vw,7.5rem);line-height:.86;letter-spacing:-.01em;font-variation-settings:"wght" 920,"wdth" 72;overflow-wrap:break-word}
+.rbar{display:block;height:clamp(8px,1.1vh,12px);background:var(--ac);margin-top:clamp(.8rem,2vh,1.3rem);transform-origin:left center}
+.lede{margin:clamp(.7rem,1.6vh,1rem) 0 0;font-size:var(--lab-l);line-height:1.3;max-width:42em;font-variation-settings:"wght" 460,"wdth" 92;text-wrap:pretty}
+.priv{margin:.7rem 0 0;color:var(--mute);max-width:60em;text-transform:none;letter-spacing:.02em;line-height:1.6}
+
+.tool{display:flex;flex-direction:column;gap:.8rem;max-width:60rem}
+.tool label{display:flex;align-items:center;gap:.7rem}
+.tool label::before{content:"";display:block;width:2.2rem;height:4px;background:var(--ac);flex:none}
+textarea{width:100%;min-height:15rem;resize:vertical;padding:.9rem 1rem;border:2px solid var(--bk);border-radius:0;background:var(--wh);color:var(--bk);font-family:var(--mono);font-size:.9rem;line-height:1.55}
+textarea::placeholder{color:var(--mute);opacity:1}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+/* buttons: .btn / .btn-pri in a/chrome.css */
+.ai{margin:0;min-height:1.4em;font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;color:var(--mute);overflow-wrap:anywhere}
+.ai::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.55em;vertical-align:.08em;background:var(--mute)}
+.tool[data-ai="loading"] .ai::before{background:var(--ac);animation:blink 1s steps(2,jump-none) infinite}
+.tool[data-ai="ready"] .ai{color:var(--bk)}
+.tool[data-ai="ready"] .ai::before{background:var(--ac)}
+.meter{display:block;height:2px;background:var(--soft);overflow:hidden;visibility:hidden}
+.tool[data-ai="loading"] .meter{visibility:visible}
+.meter-fill{display:block;height:100%;background:var(--ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s ease-out}
+@keyframes blink{50%{opacity:.2}}
+
+.out{min-width:0}
+.jd-empty{margin:0;font-size:var(--lab)}
+.jd-sum{border-top:2px solid var(--rule);padding-top:1rem}
+.jd-sum-n{margin:0;font-size:var(--lab-l);line-height:1.25;font-variation-settings:"wght" 520,"wdth" 92}
+.jd-sum-n strong{display:block;font-size:clamp(2.6rem,6vw,5rem);line-height:.95;font-weight:normal;font-variation-settings:"wght" 900,"wdth" 68;font-variant-numeric:tabular-nums}
+.jd-sum-d{margin:.6rem 0 0;color:var(--mute);text-transform:none;letter-spacing:.02em}
+.jd-list{list-style:none;margin:1.4rem 0 0;padding:0;border-top:1px solid var(--rule)}
+.jd-row{display:grid;grid-template-columns:minmax(9rem,13rem) minmax(0,1fr);column-gap:clamp(1rem,2.5vw,2.4rem);row-gap:.5rem;padding:1.1rem 0;border-bottom:1px solid var(--rule);min-width:0}
+.jd-row > *{grid-column:2;min-width:0}
+.jd-verdict{grid-column:1;grid-row:1 / span 4;margin:0;align-self:start;padding-left:.7rem;border-left:4px solid var(--soft);line-height:1.35}
+.is-evidence .jd-verdict{border-left-color:var(--ac);color:var(--bk)}
+.is-partial .jd-verdict{border-left-color:var(--bk)}
+.is-none .jd-verdict{color:var(--mute)}
+.jd-req{margin:0;font-size:var(--lab);line-height:1.35;font-variation-settings:"wght" 600,"wdth" 94;overflow-wrap:anywhere}
+.jd-quote{margin:0;padding:0 0 0 1rem;border-left:2px solid var(--bk);font-size:var(--lab);line-height:1.45;color:var(--bk)}
+.jd-quote p{margin:0}
+.jd-meta{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.2rem;text-transform:none;letter-spacing:.02em}
+/* same text-link style as .tl in a/chrome.css (links are built by a/jd.js) */
+.jd-src{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.25em;transition:color var(--t-hover) var(--e-out)}
+.jd-src:hover{color:var(--ac-ink);text-decoration-thickness:2px}
+.jd-score{color:var(--mute);font-variant-numeric:tabular-nums}
+.jd-why{margin:0;color:var(--mute);text-transform:none;letter-spacing:.02em;overflow-wrap:anywhere}
+
+.foot{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:1.2rem 0 0;list-style:none;border-top:2px solid var(--rule)}
+
+.anim .rbar{animation:draw 1.1s var(--e-out) .15s both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media (max-width:640px){
+  .jd-row{grid-template-columns:minmax(0,1fr)}
+  .jd-row > *,.jd-verdict{grid-column:1;grid-row:auto}
+  .btns .btn{flex:1 1 calc(50% - .3rem)}
+  .btns .btn-pri{flex-basis:100%}
+  .foot li{flex:1 1 calc(50% - .3rem)}
+  .foot a{width:100%;padding:0 .6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .anim .rbar{animation:none}
+  .tool[data-ai="loading"] .ai::before{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="site-top">
+  <a class="st-name" href="./">Charan Neelam</a>
+  <span class="st-lab">Job description match</span>
+  <a class="btn st-cta" href="recruiter.html">30-second view</a>
+</header>
+<main>
+
+  <header>
+    <h1>Match a job description</h1>
+    <span class="rbar" aria-hidden="true"></span>
+    <p class="lede">Paste a job description. Each requirement is matched to the closest passage on this site about Charan Neelam’s work, quoted word for word, or marked “Not claimed on this site”. Nothing is generated.</p>
+    <p class="priv mono">Private: the text you paste never leaves your browser. Matching runs on your device. A 23 MB model loads from a public CDN only after you paste or click Match.</p>
+  </header>
+
+  <section class="tool" id="jd-tool" data-ai="idle" aria-label="Job description matcher">
+    <form id="jd-form" class="tool" novalidate>
+      <label class="mono" for="jd-text">Job description</label>
+      <textarea id="jd-text" name="jd" spellcheck="false" placeholder="Paste the requirements or the whole posting here" aria-describedby="jd-ai"></textarea>
+      <div class="btns">
+        <button class="btn btn-pri" type="submit">Match</button>
+        <button class="btn" type="button" id="jd-sample">Try a sample</button>
+        <button class="btn" type="button" id="jd-clear">Clear</button>
+      </div>
+      <p class="ai" id="jd-ai">AI matching: a 23 MB model loads in your browser when you click Match. Keyword matching works meanwhile.</p>
+      <span class="meter" aria-hidden="true"><span class="meter-fill" id="jd-meter-fill"></span></span>
+    </form>
+  </section>
+
+  <section class="out" id="jd-out" aria-live="polite" aria-label="Match results"></section>
+
+  <ul class="foot mono">
+    <li><a class="btn btn-pri" href="resume.pdf" download="Charan-Neelam-Resume.pdf">Download résumé (PDF)</a></li>
+    <li><a class="btn" href="recruiter.html">30-second view</a></li>
+    <li><a class="btn" href="./">Full portfolio</a></li>
+  </ul>
+</main>
+<script>
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('anim');
+</script>
+<script src="a/jd.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+/* Ask my portfolio. Sits in a dark section: black ground, white text, #ff2b2b red. All classes prefixed .ask- */
+.ask{
+  --ask-red:var(--ac,#ff2b2b);
+  --ask-mute:var(--mute-d,#a6a6a6);
+  --ask-rule:var(--rule-d,#3d3d3d);
+  --ask-disp:var(--disp,"Roboto Flex","Arial Narrow",Arial,sans-serif);
+  --ask-mono:var(--mono,"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);
+  color:#fff;
+  max-width:62rem;
+  min-width:0;
+}
+.ask *,.ask *::before,.ask *::after{box-sizing:border-box}
+.ask-wrap{display:flex;flex-direction:column;gap:1.4rem;min-width:0}
+
+.ask-form{margin:0;min-width:0}
+.ask-label{
+  display:flex;align-items:center;gap:.7rem;margin:0 0 .8rem;
+  font-family:var(--ask-mono);font-size:.78rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+}
+.ask-label::before{content:"";display:block;width:2.2rem;height:4px;background:var(--ask-red);flex:none}
+
+.ask-row{display:flex;align-items:stretch;min-width:0;border-bottom:3px solid #fff}
+.ask-row:focus-within{border-bottom-color:var(--ask-red)}
+.ask-input{
+  flex:1 1 auto;min-width:0;min-height:3.5rem;margin:0;padding:.4rem 0;
+  background:transparent;border:0;border-radius:0;color:#fff;
+  font-family:var(--ask-disp);font-size:clamp(1.35rem,2.6vw,2.2rem);font-variation-settings:"wght" 560,"wdth" 92;line-height:1.15;
+  -webkit-appearance:none;appearance:none;
+}
+.ask-input::placeholder{color:var(--ask-mute);opacity:1}
+.ask-input:focus{outline:none}
+.ask-input:focus-visible{outline:3px solid var(--ask-red);outline-offset:3px}
+.ask-go{
+  flex:none;min-width:5.5rem;min-height:3.5rem;margin:0 0 -3px;padding:0 1.4rem;
+  border:0;border-radius:0;background:var(--ask-red);color:#000;cursor:pointer;
+  font-family:var(--ask-mono);font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  transition:background-color var(--t-hover,.15s) var(--e-out,ease),color var(--t-hover,.15s) var(--e-out,ease);
+}
+.ask-go:hover{background:#fff}
+.ask-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.ask-chips{display:flex;flex-wrap:wrap;gap:.6rem;min-width:0}
+.ask-chip{
+  min-height:2.75rem;max-width:100%;padding:.55rem 1rem;margin:0;
+  background:transparent;color:#fff;border:1px solid #fff;border-radius:999px;cursor:pointer;
+  font-family:var(--ask-disp);font-size:clamp(.95rem,1.2vw,1.1rem);font-variation-settings:"wght" 460,"wdth" 100;line-height:1.2;text-align:left;
+  transition:background-color var(--t-hover,.15s) var(--e-out,ease),color var(--t-hover,.15s) var(--e-out,ease),border-color var(--t-hover,.15s) var(--e-out,ease);
+}
+.ask-chip:hover{background:#fff;color:#000}
+.ask-chip:focus-visible{outline:3px solid var(--ask-red);outline-offset:3px}
+
+.ask-out{min-height:1px;min-width:0}
+.ask-out:empty{display:none}
+.ask-head,.ask-wait,.ask-note{
+  margin:0;font-family:var(--ask-mono);font-size:.78rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ask-mute);
+}
+.ask-head{margin-bottom:.9rem}
+.ask-note{margin-top:.2rem}
+
+.ask-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.4rem}
+.ask-item{position:relative;padding:0 0 0 1.3rem;min-width:0}
+.ask-item::before{content:"";position:absolute;left:0;top:.2rem;bottom:.2rem;width:4px;background:var(--ask-red)}
+.ask-text{
+  margin:0;font-family:var(--ask-disp);font-size:clamp(1.15rem,1.8vw,1.6rem);font-variation-settings:"wght" 420,"wdth" 100;line-height:1.35;
+  overflow-wrap:anywhere;text-wrap:pretty;
+}
+.ask-hit{background:none;color:var(--ask-red);font-variation-settings:"wght" 640,"wdth" 100}
+.ask-meta{margin:.6rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.2rem}
+.ask-src{font-family:var(--ask-mono);font-size:.78rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ask-mute)}
+.ask-more,.ask-fb-link{
+  display:inline-flex;align-items:center;min-height:2.75rem;
+  color:#fff;font-family:var(--ask-mono);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  text-decoration:underline;text-decoration-color:var(--ask-red);text-decoration-thickness:2px;text-underline-offset:.35em;
+}
+.ask-more:hover,.ask-fb-link:hover{color:var(--ask-red)}
+.ask-more:focus-visible,.ask-fb-link:focus-visible{outline:3px solid var(--ask-red);outline-offset:3px}
+.ask-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.ask-fallback{position:relative;padding:0 0 0 1.3rem}
+.ask-fallback::before{content:"";position:absolute;left:0;top:.2rem;bottom:.2rem;width:4px;background:var(--ask-red)}
+.ask-fb-text{margin:0 0 .3rem;font-family:var(--ask-disp);font-size:clamp(1.15rem,1.8vw,1.6rem);font-variation-settings:"wght" 520,"wdth" 100;line-height:1.35}
+
+
+/* AI status line under the input: real load progress, then ready / fallback */
+.ask-ai{
+  margin:.7rem 0 0;min-height:1.4em;
+  font-family:var(--ask-mono);font-size:.75rem;font-weight:500;letter-spacing:.02em;line-height:1.45;color:var(--ask-mute);
+  overflow-wrap:anywhere;
+}
+.ask-ai::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.55em;vertical-align:.08em;background:var(--ask-mute)}
+.ask-wrap[data-ai="loading"] .ask-ai::before{background:var(--ask-red);animation:ask-blink 1s steps(2,jump-none) infinite}
+.ask-wrap[data-ai="ready"] .ask-ai{color:#fff}
+.ask-wrap[data-ai="ready"] .ask-ai::before{background:var(--ask-red)}
+.ask-ai-meter{display:block;height:2px;margin-top:.45rem;background:var(--ask-rule);overflow:hidden;visibility:hidden}
+.ask-wrap[data-ai="loading"] .ask-ai-meter{visibility:visible}
+.ask-ai-meter-fill{display:block;height:100%;background:var(--ask-red);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s ease-out}
+@keyframes ask-blink{50%{opacity:.2}}
+
+/* "How this answer was found" */
+.ask-how{margin-top:1.4rem;border-top:1px solid var(--ask-rule);min-width:0}
+.ask-how-sum{
+  display:flex;align-items:center;gap:.6rem;min-height:2.75rem;cursor:pointer;list-style:none;
+  font-family:var(--ask-mono);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+}
+.ask-how-sum::-webkit-details-marker{display:none}
+.ask-how-sum::before{content:"+";display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border:1px solid #fff;font-weight:500;line-height:1}
+.ask-how[open] > .ask-how-sum::before{content:"\2212"}
+.ask-how-sum:hover{color:var(--ask-red)}
+.ask-how-sum:focus-visible{outline:3px solid var(--ask-red);outline-offset:3px}
+.ask-steps{list-style:none;margin:.4rem 0 0;padding:0;counter-reset:ask-step;display:flex;flex-direction:column;gap:.9rem}
+.ask-step{
+  counter-increment:ask-step;display:grid;grid-template-columns:2rem minmax(0,1fr);column-gap:.4rem;row-gap:.25rem;min-width:0;
+  font-family:var(--ask-mono);font-size:.8rem;line-height:1.5;color:#d9d9d9;
+}
+.ask-step::before{content:counter(ask-step,decimal-leading-zero);grid-row:1 / span 2;color:var(--ask-red);font-weight:700}
+.ask-step-k{color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.75rem}
+.ask-step-v{overflow-wrap:anywhere}
+.ask-bars{list-style:none;margin:.2rem 0 0;padding:0;display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.ask-bar{display:grid;grid-template-columns:minmax(0,11rem) minmax(3rem,1fr) 2.6rem;align-items:center;gap:.7rem;min-width:0;color:var(--ask-mute)}
+.ask-bar-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ask-bar-track{display:block;height:6px;background:var(--ask-rule);min-width:0}
+.ask-bar-fill{display:block;height:100%;background:var(--ask-mute)}
+.ask-bar-val{text-align:right;font-variant-numeric:tabular-nums}
+.ask-bar.is-shown{color:#fff}
+.ask-bar.is-shown .ask-bar-fill{background:var(--ask-red)}
+
+@media (max-width:600px){
+  .ask-input{font-size:1.3rem}
+  .ask-go{min-width:4.5rem;padding:0 1rem}
+  .ask-bar{grid-template-columns:minmax(0,7.5rem) minmax(2.5rem,1fr) 2.4rem;gap:.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .ask-go,.ask-chip,.ask-ai-meter-fill{transition:none}
+  .ask-wrap[data-ai="loading"] .ask-ai::before{animation:none}
+}
