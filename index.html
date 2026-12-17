@@ -958,7 +958,7 @@ html[data-tone="accent"] .hud .snd[aria-pressed="true"] .snd-eq i{background:cur
     <li><a href="mailto:ncharan1199@gmail.com"><span class="lk-t">Email</span><span class="lk-s mono">ncharan1199@gmail.com</span><svg class="ul" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,11H300"/></svg></a></li>
     <li><a href="https://www.linkedin.com/in/charanneelam" target="_blank" rel="noopener"><span class="lk-t">LinkedIn</span><span class="lk-s mono">in/charanneelam</span><svg class="ul" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,11H300"/></svg></a></li>
     <li><a href="https://github.com/charanneelam123-dot" target="_blank" rel="noopener"><span class="lk-t">GitHub</span><span class="lk-s mono" id="gh-live">charanneelam123-dot</span><svg class="ul" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,11H300"/></svg></a></li>
-    <li><a href="resume.pdf" download><span class="lk-t">Download resume</span><span class="lk-s mono">PDF, 1 page</span><svg class="ul" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,11H300"/></svg></a></li>
+    <li><a href="resume.pdf" download><span class="lk-t">Resume</span><span class="lk-s mono">1 page</span><svg class="ul" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,11H300"/></svg></a></li>
     <li><a href="recruiter.html"><span class="lk-t">30-second view</span><span class="lk-s mono">One-page summary</span><svg class="ul" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,11H300"/></svg></a></li>
     <li><a href="jd.html"><span class="lk-t">Match a job description</span><span class="lk-s mono">Paste a JD, see the evidence</span><svg class="ul" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,11H300"/></svg></a></li>
   </ul>
@@ -1626,7 +1626,7 @@ document.addEventListener('DOMContentLoaded',function(){
         var t=clean(q('.p-title',p).getAttribute('aria-label')||q('.p-title',p).textContent), a=q('.p-story',p);
         if(a) items.push({label:'Read the story: '+t,hint:'Story',keys:'case study',run:function(){ click(a); }});
       });
-      items.push({label:'Download resume',hint:'PDF',keys:'resume cv',run:function(){ click(contactLink('[href="resume.pdf"]')); }});
+      items.push({label:'Resume',hint:'1 page',keys:'resume cv',run:function(){ click(contactLink('[href="resume.pdf"]')); }});
       items.push({label:'30-second recruiter view',hint:'Page',keys:'recruiter summary',run:function(){ click(contactLink('[href="recruiter.html"]')); }});
       items.push({label:'Match a job description',hint:'Page',keys:'jd job description match role fit',run:function(){ var a=contactLink('[href="jd.html"]'); if(a) click(a); else location.href='jd.html'; }});
       items.push({label:'Ask the portfolio',hint:'Ask',keys:'section question chat',run:function(){
