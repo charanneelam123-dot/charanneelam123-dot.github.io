@@ -618,6 +618,10 @@ html[data-tone="accent"] .hud .snd[aria-pressed="true"] .snd-eq i{background:cur
 .pv .clip-x{position:absolute;right:.5rem;top:.5rem;width:44px;height:44px;border:0;background:#000;color:#fff;cursor:pointer;font:600 1.2rem/1 var(--mono)}
 .pv .clip-x:hover{background:var(--ac);color:#000}
 @media (max-width:768px){.lat,.bench{min-height:auto;padding-top:clamp(4rem,10vh,6rem);padding-bottom:clamp(4rem,10vh,6rem)}}
+.poster .p-title{text-wrap:balance}
+/* the closing table repeats the three pillar rows above the other two, so it reads as one complete list of five */
+.pl-sum{display:none!important}
+.js-ready:not(.pl-static) .pl-also .pl-sum{display:grid!important}
 </style>
 <link rel="stylesheet" href="a/ask.css">
 </head>
@@ -720,6 +724,9 @@ html[data-tone="accent"] .hud .snd[aria-pressed="true"] .snd-eq i{background:cur
       <p class="pl-line"><span class="mono">ML and evaluation</span><span>XGBoost, MLflow, Ollama, Llama 3.2, OpenTelemetry</span></p>
     </div>
     <div class="pl-also">
+      <p class="pl-sum" aria-hidden="true"><span class="mono">Retrieval and RAG</span>Vertex AI, BM25, TF-IDF, reranking, citations</p>
+      <p class="pl-sum" aria-hidden="true"><span class="mono">Agents</span>LangGraph, tool calling, human-in-the-loop checkpoints</p>
+      <p class="pl-sum" aria-hidden="true"><span class="mono">ML and evaluation</span>XGBoost, MLflow, Ollama, Llama 3.2, OpenTelemetry</p>
       <p><span class="mono">Backend and serving</span>Python, FastAPI, Kubernetes, PostgreSQL, MongoDB, CI/CD</p>
       <p><span class="mono">Data pipelines</span>PySpark, Kafka, Delta Lake</p>
     </div>
@@ -1760,7 +1767,23 @@ document.addEventListener('DOMContentLoaded',function(){
   var fontsReady=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
   Promise.race([fontsReady,new Promise(function(r){setTimeout(r,2200);})]).then(function(){
     try{ init(); }catch(e){ bail(e); }
+    jumpToHash();
   });
+  /* a shared link such as /#p-fraud: once the intro is gone and the stage is measured, land on that exact project */
+  function jumpToHash(){
+    var h=location.hash, t=null; if(!h||h.length<2) return;
+    try{ t=document.getElementById(decodeURIComponent(h.slice(1))); }catch(_){}
+    if(!t||t.id==='top') return;
+    var n=0;
+    (function wait(){
+      if(introOn&&n++<200){ setTimeout(wait,100); return; }
+      try{ if(ST) ST.refresh(); }catch(_){}
+      requestAnimationFrame(function(){
+        if(car&&car.on()&&t.classList.contains('poster')){ scrollToY(targetY(q('#work')),true); car.go(+t.getAttribute('data-i')); }
+        else scrollToY(targetY(t),true);
+      });
+    })();
+  }
 
   /* ---------- odometer: each digit is a 20-tall strip, settles on exact indices ---------- */
   function makeOdo(el,mode){
@@ -1843,9 +1866,28 @@ document.addEventListener('DOMContentLoaded',function(){
     }
     return true;
   }
+  /* desktop project titles: one shared size for all seven (they stack, so a size jump between cards reads as a glitch);
+     a long name wraps to two lines instead of shrinking */
+  function fitProjectTitles(){
+    var ts=qa('.poster .p-title.fit-d'); if(!ts.length) return;
+    if(isMob()){ ts.forEach(function(t){ t.style.whiteSpace=''; t.style.width=''; t.style.maxWidth=''; }); return; }
+    var avail=contentW(ts[0].parentElement), fs=.15*window.innerHeight;
+    ts.forEach(function(t){ t.classList.remove('fit'); t.style.whiteSpace='normal'; t.style.width='auto'; t.style.maxWidth=avail+'px'; });
+    for(var i=0;i<40;i++){
+      var ok=true;
+      ts.forEach(function(t){ t.style.fontSize=fs.toFixed(2)+'px'; });
+      ts.forEach(function(t){
+        var lh=parseFloat(getComputedStyle(t).lineHeight)||fs*.88;
+        if(t.scrollWidth>avail+1||Math.round(t.offsetHeight/lh)>2) ok=false;
+      });
+      if(ok) break;
+      fs*=.95;
+    }
+  }
   function fitAll(){
     fitName(heroName); fitName(introName);
     qa('[data-fit]').forEach(fitSize);
+    fitProjectTitles();
     if(isMob()){
       var pws=qa('.pw'), fsMin=Infinity;
       pws.forEach(function(el){ fsMin=Math.min(fsMin,parseFloat(el.style.fontSize)||Infinity); });
@@ -2126,7 +2168,15 @@ document.addEventListener('DOMContentLoaded',function(){
         .set(top,{clipPath:'inset(0% 0% 0% 0%)'}).set(bot,{autoAlpha:0})
         .to(p,{'--wght':500,'--wdth':60,opacity:.5,duration:.35,ease:G});
     });
+    /* the closing frame: the three words shrink and rise just enough for the five-row table to sit below them */
+    function finFit(){
+      var top0=ps[0].offsetTop, last=ps[ps.length-1], bot=last.offsetTop+last.offsetHeight;
+      var lim=also.offsetTop-18, hud=hudOffset()+6, h=Math.max(1,bot-top0);
+      var sc=Math.min(1,(lim-hud)/h), nt=Math.max(hud,Math.min(top0,lim-h*sc));
+      return {sc:sc,nt:nt,top0:top0};
+    }
     tl.to(ps,{'--wght':920,'--wdth':100,opacity:1,duration:.5,stagger:SG*2,ease:E})
+      .to(ps,{transformOrigin:'50% 0%',scale:function(){return finFit().sc;},y:function(i){var f=finFit();return f.nt+(ps[i].offsetTop-f.top0)*f.sc-ps[i].offsetTop;},duration:.5,ease:E},'<')
       .to(also,{autoAlpha:1,y:0,duration:.4,ease:E},'<.2')
       .to({},{duration:.3});
   }
@@ -2236,7 +2286,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var tl=gsap.timeline({defaults:{ease:G},scrollTrigger:{trigger:stage,start:'top top',
       end:function(){return '+='+Math.round(window.innerHeight*(n-1)*.34);},pin:true,scrub:.5,invalidateOnRefresh:true,
       /* a resting scroll always lands on a project (never mid-bar, so the screen can't stay solid red) */
-      snap:{snapTo:'labels',duration:{min:.2,max:.45},delay:.08,ease:'power2.inOut'}},
+      snap:{snapTo:'labels',inertia:false,duration:{min:.2,max:.45},delay:.08,ease:'power2.inOut'}},
       onUpdate:function(){
         var t=tl.time(),k=0; swaps.forEach(function(s){ if(t>=s) k++; }); setActive(k);
         /* a whoosh each time the bar starts its run, in either direction */
