@@ -185,7 +185,7 @@
   var MODEL_ID = 'Xenova/all-MiniLM-L6-v2';
   var MODEL_MB = 23;
   var MODEL_BYTES = 23.7e6;  /* model_quantized.onnx + tokenizer + configs */
-  var CHIPS = ['Has he built RAG systems?', 'What agent frameworks?', 'How does he evaluate LLMs?', 'Can he make things faster?'];
+  var CHIPS = ['Have you built RAG systems?', 'What agent frameworks?', 'How do you evaluate LLMs?', 'Can you make things faster?'];
 
   var idxPromise = null, uid = 0;
   function loadIndex() {
@@ -313,7 +313,7 @@
     if (res.mode === 'hybrid') {
       var nums = info.qvec.slice(0, 4).map(function (x) { return x.toFixed(3); }).join(', ');
       step('Embedded', 'into ' + info.qvec.length + ' numbers on your device in ' + Math.max(1, Math.round(info.ms)) + ' ms by ' + idx.model.split('/').pop() + ': [' + nums + ', ...]');
-      step('Compared', 'with ' + idx.n + ' passages from his notes (' + idx.nvec + ' stored vectors: each passage plus a few example questions for it), by cosine similarity, plus a keyword score');
+      step('Compared', 'with ' + idx.n + ' passages from my notes (' + idx.nvec + ' stored vectors: each passage plus a few example questions for it), by cosine similarity, plus a keyword score');
     } else {
       step('Keyword search', info.why || 'The AI model is not loaded, so this used BM25 keyword search over ' + idx.n + ' passages.');
     }
@@ -341,11 +341,11 @@
     if (res.ok) {
       step('Shown', res.hits.length + (res.hits.length === 1 ? ' passage' : ' passages') + ' (red), word for word, with sources. No text was generated.');
     } else if (res.why === 'decline') {
-      step('Not answered', 'This topic is not in his notes on purpose, so nothing was searched.');
+      step('Not answered', 'This topic is not in my notes on purpose, so nothing was searched.');
     } else if (res.mode === 'hybrid') {
-      step('Not answered', 'Best similarity ' + f2(res.best) + ' is below the ' + f2(res.need) + ' needed' + (res.unknown ? ' when a word is not in his notes' : '') + ', so no passage is shown.');
+      step('Not answered', 'Best similarity ' + f2(res.best) + ' is below the ' + f2(res.need) + ' needed' + (res.unknown ? ' when a word is not in my notes' : '') + ', so no passage is shown.');
     } else {
-      step('Not answered', res.why === 'unknown' ? 'Most words in the question are not in his notes.' : 'Best keyword score ' + f2(res.best) + ' is below ' + f2(MIN_SCORE) + '.');
+      step('Not answered', res.why === 'unknown' ? 'Most words in the question are not in my notes.' : 'Best keyword score ' + f2(res.best) + ' is below ' + f2(MIN_SCORE) + '.');
     }
     det.appendChild(steps);
     return det;
@@ -360,7 +360,7 @@
     var form = el('form', 'ask-form');
     form.setAttribute('role', 'search');
     form.setAttribute('novalidate', '');
-    var label = el('label', 'ask-label', 'Ask about his work');
+    var label = el('label', 'ask-label', 'Ask about my work');
     label.setAttribute('for', id);
     var row = el('div', 'ask-row');
     var input = el('input', 'ask-input');
@@ -402,7 +402,7 @@
 
     var out = el('div', 'ask-out');
     out.setAttribute('aria-live', 'polite');
-    var note = el('p', 'ask-note', 'Answers are quoted from his notes on this site. Nothing is generated.');
+    var note = el('p', 'ask-note', 'Answers are quoted from my notes on this site. Nothing is generated.');
 
     wrap.appendChild(form);
     wrap.appendChild(chips);
@@ -447,7 +447,7 @@
         out.appendChild(explain(q, idx, res, info));
         return;
       }
-      var head = el('p', 'ask-head', (res.hits.length === 1 ? 'From his notes: 1 passage' : 'From his notes: ' + res.hits.length + ' passages') + (res.mode === 'hybrid' ? ', found by AI search' : ', found by keyword'));
+      var head = el('p', 'ask-head', (res.hits.length === 1 ? 'From my notes: 1 passage' : 'From my notes: ' + res.hits.length + ' passages') + (res.mode === 'hybrid' ? ', found by AI search' : ', found by keyword'));
       out.appendChild(head);
       var list = el('ol', 'ask-list');
       res.hits.forEach(function (h) {
@@ -478,7 +478,7 @@
       var slow = setTimeout(function () {
         if (my !== runId) return;
         clearOut();
-        out.appendChild(el('p', 'ask-wait', 'Searching his notes...'));
+        out.appendChild(el('p', 'ask-wait', 'Searching my notes...'));
       }, 300);
       loadIndex().then(function (idx) {
         if (ai.state !== 'ready') {
