@@ -35,6 +35,7 @@
     <nav class="nav-r" aria-label="Links">
       <button class="pill" id="search-btn" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search<kbd id="search-kbd">Ctrl K</kbd></button>
       <button class="pill" id="mail-chat" type="button" hidden title="Email this chat to someone" aria-label="Email this chat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email chat</span></button>
+      <a class="pill cv" href="resume.pdf" download="Charan-Neelam-Resume.pdf" aria-label="Download resume (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg><span>Resume</span></a>
       <a class="pill" href="https://github.com/charanneelam123-dot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
     </nav>
   </header>
@@ -68,12 +69,20 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
           <i class="mic-wave" aria-hidden="true"><b></b><b></b><b></b><b></b></i>
         </button>
+        <button class="send talk" id="talk" type="button" aria-label="Start a voice conversation" title="Talk with me" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
+        </button>
         <button class="send" id="send" type="submit" aria-label="Send" disabled>
           <svg class="i-send" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
         </button>
       </div>
     </form>
+    <div class="talk-bar" id="talk-bar" hidden>
+      <span class="tb-orb" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="tb-t" id="talk-state" role="status" aria-live="polite">Listening…</span>
+      <button type="button" class="tb-end" id="talk-end">End</button>
+    </div>
     <div class="suggest" id="suggest" role="group" aria-label="Suggested questions"></div>
     <div class="actions" id="actions">
       <button type="button" class="act" data-q="Show me your projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Projects</span></button>

@@ -30,7 +30,8 @@
     if (old) old.replaceWith(cv); else box.prepend(cv);
     document.getElementById('avatar').classList.add('cut');
     size();
-    window.addEventListener('resize', size);
+    /* the avatar also docks small beside the chat, so redraw at whatever size its box becomes */
+    if (window.ResizeObserver) new ResizeObserver(size).observe(box); else window.addEventListener('resize', size);
     if (REDUCED) { draw(0, 0, 0); return; }
     draw(0, 0, 0);
     requestAnimationFrame(loop);
@@ -38,6 +39,7 @@
   function size() {
     var r = box.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
     var px = Math.max(64, Math.round(r.width * dpr));
+    if (px === cv.width) return;
     cv.width = cv.height = px;
     scale = px / SRC;
     draw(0, 0, 0);
@@ -83,6 +85,7 @@
   var nextBlink = performance.now() + 1800, blinkAt = -1, lastLid = 0;
   /* lets the page ask for a blink now (the greeting does a double blink) */
   window.AvatarBlink = function (twice) { blinkAt = -1; nextBlink = performance.now(); if (twice) setTimeout(function () { blinkAt = -1; nextBlink = performance.now(); }, 260); };
+  window.AvatarTalk = function () {};
   function loop(now) {
     requestAnimationFrame(loop);
     if (document.hidden) return;

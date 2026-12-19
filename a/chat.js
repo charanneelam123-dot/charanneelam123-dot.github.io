@@ -138,6 +138,8 @@
   function small(q) {
     if (/^(hi+|hello|hey+|yo|hiya|good (morning|afternoon|evening))\b[ !.?]*$/.test(q))
       return { paras: ['Hi! I\'m Charan. Ask me anything about my work: retrieval and RAG, agents, evaluation, or any of my seven projects.'], follow: STARTERS.slice(0, 3).map(function (s) { return s.b; }) };
+    if (/\b(resume|resumes|cv|curriculum vitae)\b/.test(q))
+      return { paras: ['Sure, here\'s my resume as a PDF: resume.pdf'], follow: ['Give me the recruiter summary', 'How can I reach you?'] };
     if (/^(thanks|thank you|thx|ty|cheers)\b/.test(q))
       return { paras: ['You\'re welcome. If you\'d like to talk, my email is ' + EMAIL + '.'], follow: ['Show me your projects'] };
     if (/^sudo (hire|employ|recruit) (charan|him|you|me)\b/.test(q))
@@ -155,7 +157,9 @@
     return null;
   }
   function matchTopic(q) {
-    for (var i = 0; i < TOPICS.length; i++) if (norm(TOPICS[i].q) === q) return TOPICS[i];
+    /* spoken questions arrive without a question mark, so ignore it when matching */
+    var bare = String(q).replace(/\?/g, '').trim();
+    for (var i = 0; i < TOPICS.length; i++) if (norm(TOPICS[i].q).replace(/\?/g, '').trim() === bare) return TOPICS[i];
     return null;
   }
   function matchProject(q) {
@@ -221,6 +225,11 @@
   var busy = false, stopNow = false, stick = true;
 
   thread.addEventListener('scroll', function () { stick = thread.scrollHeight - thread.scrollTop - thread.clientHeight < 80; }, { passive: true });
+  /* the thread scrolls under the dock, so it needs the dock's height as bottom padding */
+  (function () {
+    var dk = doc.querySelector('.dock'); if (!dk || !window.ResizeObserver) return;
+    new ResizeObserver(function () { $('app').style.setProperty('--dock-h', Math.ceil(dk.offsetHeight) + 'px'); }).observe(dk);
+  })();
   function toBottom(force) { if (force || stick) thread.scrollTop = thread.scrollHeight; }
 
   /* split a paragraph into plain text, bold project names and links */
@@ -233,7 +242,7 @@
       var s = m[0];
       if (s === EMAIL) out.push({ k: 'a', s: s, href: 'mailto:' + EMAIL });
       else if (s === 'in/charanneelam') out.push({ k: 'a', s: s, href: 'https://www.linkedin.com/in/charanneelam' });
-      else if (s === 'resume.pdf') out.push({ k: 'a', s: s, href: 'resume.pdf' });
+      else if (s === 'resume.pdf') out.push({ k: 'a', s: s, href: 'resume.pdf', dl: true });
       else out.push({ k: 'b', s: s });
       last = m.index + s.length;
     }
@@ -249,7 +258,7 @@
       var p = el('p');
       segments(t).forEach(function (sg) {
         var n = sg.k === 'b' ? el('strong') : sg.k === 'a' ? el('a') : doc.createTextNode('');
-        if (sg.k === 'a') { n.href = sg.href; if (/^https/.test(sg.href)) { n.target = '_blank'; n.rel = 'noopener'; } }
+        if (sg.k === 'a') { n.href = sg.href; if (sg.dl) n.setAttribute('download', 'Charan-Neelam-Resume.pdf'); if (/^https/.test(sg.href)) { n.target = '_blank'; n.rel = 'noopener'; } }
         jobs.push({ p: p, n: n, words: sg.s.match(/\S+\s*|\s+/g) || [] });
       });
       jobs.push({ p: p, end: true });
@@ -295,7 +304,7 @@
     var bubble = el('div', 'bubble-b'); bubble.appendChild(think);
     body.appendChild(bubble);
     m.appendChild(av); m.appendChild(body); thread.appendChild(m);
-    m.classList.add('thinking');
+    m.classList.add('thinking'); $('avatar').classList.add('thinking');
     return { m: m, body: body, bubble: bubble, think: think, lab: lab };
   }
 
@@ -440,11 +449,13 @@
       b.body.insertBefore(nt, b.body.querySelector('.tools'));
     }
     if (a.fx === 'confetti') confetti(b.m.querySelector('.av-w'));
-    if (voice.on) voice.say(a.paras.join('\n'), null, a.lang);
+    if (talkMode.on) voice.say(a.paras.join('\n'), null, a.lang, b.m, talkMode.again);
+    else if (voice.on) voice.say(a.paras.join('\n'), null, a.lang, b.m);
     mailBtn();
     toBottom();
   }
 
+  var talkMode = { on: false, again: function () {} };
   function setBusy(v) { busy = v; form.classList.toggle('busy', v); send.setAttribute('aria-label', v ? 'Stop' : 'Send'); send.disabled = !v && !input.value.trim(); }
 
   function ask(q) {
@@ -469,22 +480,22 @@
       var spent = performance.now() - t0;
       return wait(Math.max(0, 420 - spent)).then(function () {
         b.think.remove();
-        b.m.classList.remove('thinking'); b.m.classList.add('typing');
+        b.m.classList.remove('thinking'); b.m.classList.add('typing'); $('avatar').classList.remove('thinking');
         var box = el('div', 'text'); b.bubble.appendChild(box);
         if (a.lang && a.lang !== 'en') box.lang = a.lang;
         return stream(box, a.paras).then(function () { b.m.classList.remove('typing'); finish(b, a); });
       });
     }, function () {
       clearTimeout(slow);
-      b.think.remove(); b.m.classList.remove('thinking');
+      b.think.remove(); b.m.classList.remove('thinking'); $('avatar').classList.remove('thinking');
       var box = el('div', 'text'); b.bubble.appendChild(box);
       box.appendChild(el('p', '', 'My notes did not load. Please check your connection and try again.'));
       b.m.classList.add('done');
-    }).then(function () { setBusy(false); if (!matchMedia('(pointer:coarse)').matches) input.focus(); });
+    }).then(function () { setBusy(false); if (talkMode.on) talkMode.settled(); else if (!matchMedia('(pointer:coarse)').matches) input.focus(); });
   }
 
   /* ---------- composer ---------- */
-  function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 200) + 'px'; if (!busy) send.disabled = !input.value.trim(); }
+  function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 200) + 'px'; form.classList.toggle('typed', !!input.value.trim()); if (!busy) send.disabled = !input.value.trim(); }
   input.addEventListener('input', grow);
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(input.value); }
@@ -538,6 +549,7 @@
 
     /* say things the way a person would: no slashes, plus signs or unit symbols read out letter by letter */
     var SAY = [
+      [/:\s*resume\.pdf\.?/g, '.'],
       [/https?:\/\/\S+/g, ''],
       [/ncharan1199@gmail\.com/g, 'n charan 11 99, at gmail dot com'],
       [/in\/charanneelam/g, 'Charan Neelam'],
@@ -552,7 +564,7 @@
       [/\bRAG\b/g, 'rag'], [/\bLLMs\b/g, 'L L Ms'], [/\bLLM\b/g, 'L L M'],
       [/\bFastAPI\b/g, 'Fast A P I'], [/\bPySpark\b/g, 'Pie Spark'], [/\bSQLite\b/g, 'S Q Lite'],
       [/\bPostgreSQL\b/g, 'Postgres'], [/\bMongoDB\b/g, 'Mongo D B'], [/\bLangGraph\b/g, 'Lang Graph'],
-      [/\bXGBoost\b/g, 'X G Boost'], [/\bMLflow\b/g, 'M L flow'], [/\bMLOps\b/g, 'M L Ops'],
+      [/\bXGBoost\b/g, 'X G Boost'], [/\bMLflow\b/g, 'M L flow'], [/\bMLOps\b/g, 'M L Ops'], [/\bML\b/g, 'M L'], [/ --now\b/g, ' now'],
       [/\bTF-IDF\b/g, 'T F I D F'], [/\bBM25\b/g, 'B M 25'], [/\bLlama 3\.2\b/g, 'Llama 3 point 2'],
       [/\s*\(Wasmtime\)/g, ', using Wasmtime,'], [/\barXiv\b/g, 'archive'], [/\bXIMAX\b/g, 'Zy-max'],
       [/\bREST\b/g, 'rest'], [/\bAPI\b/g, 'A P I'], [/\bF2\b/g, 'F 2'], [/\bUS\b/g, 'U S'],
@@ -568,29 +580,127 @@
       return out;
     }
     function mark(b, v) { if (b) { b.classList.toggle('on', v); var s = b.querySelector('span'); if (s) s.textContent = v ? 'Stop reading' : 'Read aloud'; } if (btn) btn.classList.toggle('talking', v); }
-    var run = 0;
+    /* recorded voice: every fixed reply was recorded once with a natural voice (Kokoro, "Michael"), stored under a hash
+       of its exact text. Paragraphs with a recording play it; anything else (translations) uses the device voice. */
+    var clips = {}, VOICE_DIR = 'a/voice/';
+    fetch(VOICE_DIR + 'index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.clips) d.clips.forEach(function (h) { clips[h] = 1; });
+    }).catch(function () {});
+    function hash(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
+    /* while an answer is read: its avatar moves with the loudness of the voice, and the paragraph being read is lit */
+    var talk = (function () {
+      var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var msg = null, av = null, ac = null, an = null, buf = null, raf = 0, lvl = 0, sounding = false, big = $('avatar');
+      function frame(now) {
+        raf = requestAnimationFrame(frame);
+        var v = 0;
+        if (an) { an.getByteTimeDomainData(buf); var s = 0; for (var k = 0; k < buf.length; k++) { var d = (buf[k] - 128) / 128; s += d * d; } v = Math.min(1, Math.sqrt(s / buf.length) * 5); }
+        /* no sound data (device voice, or the browser kept audio out of the analyser): a syllable-like flap instead */
+        else if (sounding) v = Math.max(0, .45 + .35 * Math.sin(now / 95) * Math.sin(now / 37 + 1.3));
+        lvl += (v - lvl) * (v > lvl ? .55 : .18);
+        if (av) av.style.setProperty('--amp', lvl.toFixed(3));
+        if (big) big.style.setProperty('--amp', lvl.toFixed(3));
+        if (window.AvatarTalk) window.AvatarTalk(lvl);
+      }
+      return {
+        start: function (m) {
+          this.stop(); msg = m; if (!msg) return;
+          av = msg.querySelector('.av-w'); msg.classList.add('speaking'); if (big) big.classList.add('speaking');
+          if (!REDUCED && !raf) raf = requestAnimationFrame(frame);
+        },
+        para: function (p) {
+          if (!msg) return;
+          var ps = msg.querySelectorAll('.text p');
+          Array.prototype.forEach.call(ps, function (el, k) { el.classList.toggle('reading', k === p); });
+          var el = ps[p];
+          if (el) { var r = el.getBoundingClientRect(), tr = thread.getBoundingClientRect(); if (r.top < tr.top + 8 || r.bottom > tr.bottom - 8) el.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }); }
+        },
+        /* route recorded audio through an analyser; if the audio context isn't running, the clip plays untouched */
+        listen: function (a) {
+          an = null; sounding = false;
+          a.addEventListener('playing', function () { sounding = true; });
+          a.addEventListener('pause', function () { sounding = false; });
+          a.addEventListener('ended', function () { sounding = false; });
+          if (REDUCED || !msg) return;
+          try {
+            if (!ac) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ac = new AC(); }
+            if (ac.state !== 'running') { ac.resume(); if (ac.state !== 'running') return; }
+            var src = ac.createMediaElementSource(a), x = ac.createAnalyser();
+            x.fftSize = 512; buf = new Uint8Array(x.fftSize);
+            src.connect(x); x.connect(ac.destination); an = x;
+          } catch (e) { an = null; }
+        },
+        /* called from a tap, so the browser lets the audio context start (needed for the avatar to follow the voice later) */
+        unlock: function () {
+          if (REDUCED) return;
+          try { if (!ac) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) ac = new AC(); } if (ac && ac.state !== 'running') ac.resume(); } catch (e) {}
+        },
+        /* the device voice gives no sound data, so the avatar uses a gentle talking loop instead */
+        tts: function (on) { sounding = on; if (msg) msg.classList.toggle('speaking-tts', on); },
+        stop: function () {
+          if (raf) { cancelAnimationFrame(raf); raf = 0; }
+          an = null; lvl = 0; sounding = false;
+          if (av) av.style.removeProperty('--amp');
+          if (big) { big.style.removeProperty('--amp'); big.classList.remove('speaking'); }
+          if (window.AvatarTalk) window.AvatarTalk(0);
+          if (msg) { msg.classList.remove('speaking', 'speaking-tts'); Array.prototype.forEach.call(msg.querySelectorAll('.text p.reading'), function (el) { el.classList.remove('reading'); }); }
+          msg = av = null;
+        }
+      };
+    })();
+    var run = 0, audio = null;
+    function plan(text, lang) {
+      var items = [];
+      var n = 0;
+      String(Array.isArray(text) ? text.join('\n') : text).split(/\n+/).forEach(function (para) {
+        para = para.trim(); if (!para) return;
+        var p = n++;
+        if (lang && lang !== 'en') { items.push({ t: para, p: p }); return; }
+        var h = hash(para);
+        if (clips[h]) items.push({ a: VOICE_DIR + h + '.mp3', t: para, p: p });
+        else chunks(para).forEach(function (sn) { items.push({ t: sn, said: true, p: p }); });
+      });
+      return items;
+    }
     var api = {
-      ok: ok, on: false, speakable: speakable,
-      say: function (text, from, lang) {
-        if (!ok) return; api.stop();
-        var id = ++run, parts = lang && lang !== 'en' ? String(text).split(/\n+/) : chunks(Array.isArray(text) ? text.join('\n') : text);
+      ok: ok || true, on: false, speakable: speakable,
+      say: function (text, from, lang, msg, after) {
+        api.stop();
+        var id = ++run, items = plan(text, lang);
         cur = from || null; mark(cur, true);
+        talk.start(msg || (from && from.closest('.msg')) || null);
         var i = 0;
-        (function next() {
-          if (id !== run) return;
-          if (i >= parts.length) { mark(cur, false); cur = null; return; }
-          var u = new SpeechSynthesisUtterance(parts[i++]);
+        function done() { if (id === run) { mark(cur, false); cur = null; talk.stop(); if (after) after(); } }
+        function tts(it) {
+          if (!ok) { next(); return; }
+          var u = new SpeechSynthesisUtterance(it.said ? it.t : (lang && lang !== 'en' ? it.t : speakable(it.t)));
           if (lang && lang !== 'en') u.lang = lang; else if (pick) { u.voice = pick; u.lang = pick.lang; }
           var natural = pick && /natural|online|premium|enhanced/i.test(pick.name);
           u.rate = natural ? 1 : 0.95; u.pitch = 1;
-          u.onend = function () { setTimeout(next, 120); };
-          u.onerror = function () { if (id === run) { mark(cur, false); cur = null; } };
+          u.onstart = function () { talk.tts(true); };
+          u.onend = function () { talk.tts(false); setTimeout(next, 120); };
+          u.onerror = done;
           ss.speak(u);
-        })();
+        }
+        function next() {
+          if (id !== run) return;
+          if (i >= items.length) { done(); return; }
+          var it = items[i++];
+          talk.para(it.p);
+          if (!it.a) { tts(it); return; }
+          audio = new Audio(it.a); audio.preload = 'auto';
+          talk.listen(audio);
+          audio.onended = function () { setTimeout(next, 180); };
+          audio.onerror = function () { tts(it); };
+          var pr = audio.play(); if (pr && pr.catch) pr.catch(function () { if (id === run) tts(it); });
+        }
+        next();
       },
-      stop: function () { if (!ok) return; run++; if (ss.speaking || ss.pending) ss.cancel(); mark(cur, false); cur = null; }
+      unlock: function () { talk.unlock(); },
+      active: function () { return !!cur || !!audio && !audio.paused || (ok && (ss.speaking || ss.pending)); },
+      stop: function () { run++; if (audio) { audio.pause(); audio = null; } if (ok && (ss.speaking || ss.pending)) ss.cancel(); mark(cur, false); cur = null; talk.stop(); }
     };
-    if (!ok) { if (btn) btn.hidden = true; return api; }
+    if (!btn) return api;
     try { api.on = localStorage.getItem('voice-on') === '1'; } catch (e) {}
     function sync() { btn.setAttribute('aria-pressed', api.on ? 'true' : 'false'); btn.setAttribute('aria-label', api.on ? 'Stop reading answers aloud' : 'Read answers aloud'); btn.title = btn.getAttribute('aria-label'); }
     sync();
@@ -598,7 +708,7 @@
       api.on = !api.on; sync();
       try { localStorage.setItem('voice-on', api.on ? '1' : '0'); } catch (e) {}
       if (!api.on) api.stop();
-      else { var last = thread.querySelector('.msg.bot.done:last-of-type .text'); if (last) api.say(Array.prototype.map.call(last.querySelectorAll('p'), function (p) { return p.textContent; }).join('\n'), null, last.lang || 'en'); }
+      else { var last = thread.querySelector('.msg.bot.done:last-of-type .text'); if (last) api.say(Array.prototype.map.call(last.querySelectorAll('p'), function (p) { return p.textContent; }).join('\n'), null, last.lang || 'en', last.closest('.msg')); }
     });
     return api;
   })();
@@ -631,6 +741,69 @@
     }
     mic.addEventListener('click', function () { if (live && rec) { rec.stop(); } else start(); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && live && rec) { said = ''; rec.abort(); } });
+  })();
+
+  /* ---------- hands-free voice chat: listen, answer out loud, listen again, until the visitor ends it ---------- */
+  (function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = $('talk'), bar = $('talk-bar'), state = $('talk-state'), end = $('talk-end'), note = $('voice-note');
+    if (!SR || !btn) return;
+    btn.hidden = false; form.classList.add('can-talk');
+    var rec = null, quiet = 0, said = '', speaking = false, ph = input.getAttribute('placeholder');
+    function show(s, cls) { state.textContent = s; bar.className = 'talk-bar ' + (cls || ''); input.setAttribute('placeholder', cls === 'speak' ? 'Speaking… tap End to stop' : cls === 'think' ? 'Thinking…' : 'Listening…'); }
+    function listen() {
+      if (!talkMode.on || busy) return;
+      voice.stop(); said = '';
+      try { if (rec) rec.abort(); } catch (e) {}
+      rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+      rec.onresult = function (e) {
+        var s = ''; for (var i = 0; i < e.results.length; i++) s += e.results[i][0].transcript;
+        said = s.trim(); input.value = said; grow(); show(said ? 'Hearing you…' : 'Listening…', 'hear');
+      };
+      rec.onerror = function (e) {
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { stop('Microphone access is blocked. Allow it in your browser to talk with me.'); }
+      };
+      rec.onend = function () {
+        rec = null;
+        if (!talkMode.on) return;
+        if (said) {
+          quiet = 0;
+          if (/^(stop|end|bye|goodbye|good bye|that'?s all|thanks,? that'?s all|exit|quit)\b[ .!]*$/i.test(said)) { input.value = ''; grow(); stop('Voice chat ended. Talk to you soon.'); return; }
+          show('Thinking…', 'think'); speaking = true;
+          ask(said);
+          return;
+        }
+        quiet++;
+        if (quiet >= 2) { stop('Voice chat paused because I didn’t hear anything. Tap the wave button to start again.'); return; }
+        setTimeout(listen, 250);
+      };
+      try { rec.start(); } catch (e) { setTimeout(listen, 400); return; }
+      show('Listening…', 'listen');
+    }
+    function start() {
+      if (talkMode.on) return;
+      voice.unlock();
+      talkMode.on = true; quiet = 0;
+      bar.hidden = false; btn.setAttribute('aria-pressed', 'true'); app.classList.add('talking-mode');
+      note.textContent = '';
+      listen();
+    }
+    function stop(msg) {
+      if (!talkMode.on) return;
+      talkMode.on = false; speaking = false;
+      try { if (rec) rec.abort(); } catch (e) {}
+      rec = null; voice.stop();
+      bar.hidden = true; btn.setAttribute('aria-pressed', 'false'); app.classList.remove('talking-mode');
+      input.setAttribute('placeholder', ph);
+      if (msg) { note.textContent = msg; setTimeout(function () { if (note.textContent === msg) note.textContent = ''; }, 5000); }
+    }
+    talkMode.again = function () { speaking = false; if (talkMode.on) setTimeout(listen, 350); };
+    /* the answer finished; if nothing is being read (it failed to load), go back to listening */
+    talkMode.settled = function () { setTimeout(function () { if (talkMode.on && !voice.active()) { speaking = false; listen(); } else if (talkMode.on) show('Speaking…', 'speak'); }, 60); };
+    btn.addEventListener('click', start);
+    end.addEventListener('click', function () { stop(); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && talkMode.on) stop(); });
+    input.addEventListener('keydown', function () { if (talkMode.on) stop(); });
+    $('mic') && $('mic').addEventListener('click', function () { if (talkMode.on) stop(); }, true);
   })();
 
   setSuggest(null);
