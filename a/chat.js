@@ -1088,17 +1088,19 @@
       fi.setAttribute('href', c.toDataURL()); fi.setAttribute('x', '0'); fi.setAttribute('y', '0'); fi.setAttribute('width', w); fi.setAttribute('height', h);
       fi.setAttribute('preserveAspectRatio', 'none'); fi.setAttribute('result', 'map');
       var dm = doc.createElementNS(NS, 'feDisplacementMap');
-      dm.setAttribute('in', 'SourceGraphic'); dm.setAttribute('in2', 'map'); dm.setAttribute('scale', Math.round(Math.min(70, band * 2.8)));
+      dm.setAttribute('in', 'SourceGraphic'); dm.setAttribute('in2', 'map'); dm.setAttribute('scale', Math.round(Math.min(90, band * 3.6)));
       dm.setAttribute('xChannelSelector', 'R'); dm.setAttribute('yChannelSelector', 'G');
       f.appendChild(fi); f.appendChild(dm); svg.appendChild(f);
       return (made[key] = id);
     }
-    var REST = ' blur(10px) saturate(210%) brightness(1.06)';
+    var REST = ' saturate(230%) brightness(1.04)';
     function apply(el) {
       var w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
       if (w < 8 || h < 8 || w * h > 700000) return;
       var r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, h / 2, w / 2);
-      var v = 'url(#' + filterFor(w, h, Math.round(r)) + ')' + REST;
+      /* the ask box and search panel sit over scrolling text, and the lens lets some of it through unblurred, so they get
+         plain heavy frost. Small glass is clearer, so it visibly bends what is behind it. */
+      var v = (el.matches('.box,.spot-panel') ? 'blur(16px)' : 'url(#' + filterFor(w, h, Math.round(r)) + ') blur(6px)') + REST;
       el.style.backdropFilter = v; el.style.webkitBackdropFilter = v;
     }
     var ro = new ResizeObserver(function (es) { es.forEach(function (e) { apply(e.target); }); });
