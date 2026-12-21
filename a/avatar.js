@@ -85,7 +85,6 @@
   var nextBlink = performance.now() + 1800, blinkAt = -1, lastLid = 0;
   /* lets the page ask for a blink now (the greeting does a double blink) */
   window.AvatarBlink = function (twice) { blinkAt = -1; nextBlink = performance.now(); if (twice) setTimeout(function () { blinkAt = -1; nextBlink = performance.now(); }, 260); };
-  window.AvatarTalk = function () {};
   function loop(now) {
     requestAnimationFrame(loop);
     if (document.hidden) return;

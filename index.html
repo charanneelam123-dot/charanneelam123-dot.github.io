@@ -44,6 +44,7 @@
     <p class="hey">Hey, I'm Charan</p>
     <h1 class="title" id="hero-h">AI/ML Engineer</h1>
     <p class="lede">I build RAG systems and LangGraph agents that answer from real documents and cite their sources.</p>
+    <button type="button" class="pill tour-go" id="tour-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Take the one-minute tour</span></button>
     <div class="avatar" id="avatar">
       <div class="avatar-in" id="avatar-in" role="button" tabindex="0" aria-label="Say hi to Charan">
         <img src="a/avatar-3d.webp" alt="A 3D cartoon of Charan Neelam" width="320" height="320" id="avatar-img">
@@ -101,6 +102,22 @@
     <button type="button" class="sheet-x" id="sheet-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <img class="sheet-img" id="sheet-img" alt="" width="640" height="360">
     <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
+
+<div class="sheet tour" id="tour" hidden>
+  <div class="sheet-scrim" id="tour-scrim"></div>
+  <div class="sheet-panel" id="tour-panel" role="dialog" aria-modal="true" aria-label="One-minute tour of Charan's work">
+    <div class="tour-top"><div class="tour-segs" id="tour-segs" aria-hidden="true"></div>
+      <button type="button" class="sheet-x" id="tour-x" aria-label="Close the tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="tour-stage" id="tour-stage"></div>
+    <p class="tour-cap" id="tour-cap"></p>
+    <div class="tour-ctl">
+      <span class="tour-step" id="tour-step"></span>
+      <button type="button" class="tour-c" id="tour-prev" aria-label="Previous part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="tour-c main" id="tour-play" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-again" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"/></svg></button>
+      <button type="button" class="tour-c" id="tour-next" aria-label="Next part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
   </div>
 </div>
 

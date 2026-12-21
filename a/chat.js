@@ -304,7 +304,7 @@
     var bubble = el('div', 'bubble-b'); bubble.appendChild(think);
     body.appendChild(bubble);
     m.appendChild(av); m.appendChild(body); thread.appendChild(m);
-    m.classList.add('thinking'); $('avatar').classList.add('thinking');
+    m.classList.add('thinking');
     return { m: m, body: body, bubble: bubble, think: think, lab: lab };
   }
 
@@ -480,14 +480,14 @@
       var spent = performance.now() - t0;
       return wait(Math.max(0, 420 - spent)).then(function () {
         b.think.remove();
-        b.m.classList.remove('thinking'); b.m.classList.add('typing'); $('avatar').classList.remove('thinking');
+        b.m.classList.remove('thinking'); b.m.classList.add('typing');
         var box = el('div', 'text'); b.bubble.appendChild(box);
         if (a.lang && a.lang !== 'en') box.lang = a.lang;
         return stream(box, a.paras).then(function () { b.m.classList.remove('typing'); finish(b, a); });
       });
     }, function () {
       clearTimeout(slow);
-      b.think.remove(); b.m.classList.remove('thinking'); $('avatar').classList.remove('thinking');
+      b.think.remove(); b.m.classList.remove('thinking');
       var box = el('div', 'text'); b.bubble.appendChild(box);
       box.appendChild(el('p', '', 'My notes did not load. Please check your connection and try again.'));
       b.m.classList.add('done');
@@ -590,7 +590,7 @@
     /* while an answer is read: its avatar moves with the loudness of the voice, and the paragraph being read is lit */
     var talk = (function () {
       var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var msg = null, av = null, ac = null, an = null, buf = null, raf = 0, lvl = 0, sounding = false, big = $('avatar');
+      var msg = null, av = null, ac = null, an = null, buf = null, raf = 0, lvl = 0, sounding = false;
       function frame(now) {
         raf = requestAnimationFrame(frame);
         var v = 0;
@@ -599,13 +599,11 @@
         else if (sounding) v = Math.max(0, .45 + .35 * Math.sin(now / 95) * Math.sin(now / 37 + 1.3));
         lvl += (v - lvl) * (v > lvl ? .55 : .18);
         if (av) av.style.setProperty('--amp', lvl.toFixed(3));
-        if (big) big.style.setProperty('--amp', lvl.toFixed(3));
-        if (window.AvatarTalk) window.AvatarTalk(lvl);
       }
       return {
         start: function (m) {
           this.stop(); msg = m; if (!msg) return;
-          av = msg.querySelector('.av-w'); msg.classList.add('speaking'); if (big) big.classList.add('speaking');
+          av = msg.querySelector('.av-w'); msg.classList.add('speaking');
           if (!REDUCED && !raf) raf = requestAnimationFrame(frame);
         },
         para: function (p) {
@@ -641,8 +639,6 @@
           if (raf) { cancelAnimationFrame(raf); raf = 0; }
           an = null; lvl = 0; sounding = false;
           if (av) av.style.removeProperty('--amp');
-          if (big) { big.style.removeProperty('--amp'); big.classList.remove('speaking'); }
-          if (window.AvatarTalk) window.AvatarTalk(0);
           if (msg) { msg.classList.remove('speaking', 'speaking-tts'); Array.prototype.forEach.call(msg.querySelectorAll('.text p.reading'), function (el) { el.classList.remove('reading'); }); }
           msg = av = null;
         }
@@ -691,14 +687,20 @@
           audio = new Audio(it.a); audio.preload = 'auto';
           talk.listen(audio);
           audio.onended = function () { setTimeout(next, 180); };
-          audio.onerror = function () { tts(it); };
-          var pr = audio.play(); if (pr && pr.catch) pr.catch(function () { if (id === run) tts(it); });
+          /* a missing file fires both the error event and the play() rejection: speak it once. Pausing early is not a failure. */
+          var fell = false, fall = function () { if (!fell && id === run) { fell = true; audio = null; tts(it); } };
+          audio.onerror = fall;
+          var pr = audio.play(); if (pr && pr.catch) pr.catch(function (e) { if (!e || e.name !== 'AbortError') fall(); });
         }
         next();
       },
       unlock: function () { talk.unlock(); },
+      pause: function () { if (audio) audio.pause(); else if (ok) ss.pause(); },
+      resume: function () { if (audio) { if (!audio.ended) audio.play().catch(function () {}); } else if (ok) ss.resume(); },
+      /* how far through the recording we are, 0 to 1; null when there is no recording to measure */
+      progress: function () { return audio && audio.duration ? audio.currentTime / audio.duration : null; },
       active: function () { return !!cur || !!audio && !audio.paused || (ok && (ss.speaking || ss.pending)); },
-      stop: function () { run++; if (audio) { audio.pause(); audio = null; } if (ok && (ss.speaking || ss.pending)) ss.cancel(); mark(cur, false); cur = null; talk.stop(); }
+      stop: function () { run++; if (audio) { audio.pause(); audio = null; } if (ok && (ss.speaking || ss.pending)) ss.cancel(); if (ok && ss.paused) ss.resume(); mark(cur, false); cur = null; talk.stop(); }
     };
     if (!btn) return api;
     try { api.on = localStorage.getItem('voice-on') === '1'; } catch (e) {}
@@ -946,6 +948,7 @@
     if (MAC) $('search-kbd').textContent = '⌘K';
     var ICON = {
       ask: '<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+      play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
       topic: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
       note: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>',
       /* project icons: a small glyph for what each one does, on a liquid-glass tile (no screenshots) */
@@ -958,7 +961,8 @@
       'p:What Changed?': '<svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/><path d="M6 10h3M15 10h3M15 13h3"/></svg>',
       link: '<svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>'
     };
-    var BASE = [{ g: 'Quick', t: 'Recruiter summary', s: 'The short version of my work', q: 'Give me the recruiter summary', ic: 'ask' },
+    var BASE = [{ g: 'Quick', t: 'One-minute tour', s: 'My work, spoken with captions', run: function () { window.PlayTour(btn); }, ic: 'play' },
+      { g: 'Quick', t: 'Recruiter summary', s: 'The short version of my work', q: 'Give me the recruiter summary', ic: 'ask' },
       { g: 'Quick', t: 'All projects', s: 'Seven open-source projects', q: 'Show me your projects', ic: 'ask' },
       { g: 'Quick', t: 'How to reach me', s: 'Email, LinkedIn and GitHub', q: 'How can I reach you?', ic: 'ask' }]
       .concat(PROJECTS.map(function (p) { return { g: 'Projects', t: p.name, s: p.demo ? 'Live demo and code' : 'Code on GitHub', q: 'Tell me about ' + p.name, ic: 'p:' + p.name, glass: 1 }; }))
@@ -993,7 +997,7 @@
         var ic = el('span', 'spot-ic' + (x.glass ? ' glass' : ''));
         if (x.img) { var im = el('img'); im.src = x.img; im.alt = ''; ic.appendChild(im); } else ic.innerHTML = ICON[x.ic] || ICON.ask;
         var tx = el('span', 'spot-tx'); tx.appendChild(el('b', '', x.t)); if (x.s) tx.appendChild(el('span', '', x.s));
-        li.appendChild(ic); li.appendChild(tx); li.appendChild(el('span', 'spot-go', x.href ? 'Open ↗' : 'Ask ↵'));
+        li.appendChild(ic); li.appendChild(tx); li.appendChild(el('span', 'spot-go', x.href ? 'Open ↗' : x.run ? 'Play' : 'Ask ↵'));
         li.addEventListener('mousemove', function () { if (sel !== i) { sel = i; mark(); } });
         li.addEventListener('click', function () { pick(i); });
         list.appendChild(li);
@@ -1007,6 +1011,7 @@
     function pick(i) {
       var x = items[i];
       if (!x) { var raw = q.value.trim(); if (raw) { close(true); ask(raw); } return; }
+      if (x.run) { close(true); x.run(); return; }
       if (x.href) { window.open(x.href, '_blank', 'noopener'); close(); return; }
       close(true); ask(x.q);
     }
@@ -1171,6 +1176,118 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
     /* say hi once on its own, a moment after the page settles, unless the visitor has already started */
     setTimeout(function () { if (!$('app').classList.contains('chatting') && !REDUCED) greet(); }, 2200);
+  })();
+
+  /* ---------- one-minute tour: six short scenes, spoken in the recorded voice, with the same words as captions ---------- */
+  (function () {
+    var root = $('tour'), go = $('tour-go');
+    if (!root || !go) return;
+    var panel = $('tour-panel'), segs = $('tour-segs'), stage = $('tour-stage'), cap = $('tour-cap'), play = $('tour-play'), prev = $('tour-prev'), next = $('tour-next'), step = $('tour-step');
+    function stat(at, big, small) { return '<div class="ts" data-at="' + at + '"><b>' + big + '</b><span>' + small + '</span></div>'; }
+    function bar(at, label, val, w, hi) { return '<div class="tb' + (hi ? ' hi' : '') + '" data-at="' + at + '" style="--w:' + w + '%"><span>' + label + '</span><i></i><b>' + val + '</b></div>'; }
+    function dots(at, label, n, hi) {
+      var d = ''; for (var k = 0; k < 10; k++) d += '<i' + (k < n ? ' class="y"' : '') + '></i>';
+      return '<div class="td' + (hi ? ' hi' : '') + '" data-at="' + at + '"><span>' + label + '</span><p aria-hidden="true">' + d + '</p><b>' + n + ' of 10</b></div>';
+    }
+    /* data-at: how far into the line (0 to 1) each number is spoken, so it appears as it is said */
+    var TOUR = [
+      { line: 'Hi, I\'m Charan. I build AI systems that answer from real documents and show the source for each answer.',
+        html: '<img class="t-me" src="a/avatar-3d.webp" alt="" width="320" height="320">' },
+      { line: 'Since 2025 I\'ve been an AI/ML Engineer at Capital One. I built RAG over 100K+ documents there, and answers come back in under 2 seconds.',
+        html: '<p class="t-h">Capital One</p><div class="t-stats">' + stat(.5, '100K+', 'documents') + stat(.82, '&lt; 2 s', 'per answer') + '</div>' },
+      { line: 'My services there run at 5K+ requests per second, and I cut latency from 450 ms to 180 ms.',
+        html: '<p class="t-h">Service latency</p><div class="t-bars">' + bar(.55, 'Before', '450 ms', 100) + bar(.78, 'After', '180 ms', 40, 1) + '</div><div class="t-note" data-at=".2">5K+ requests per second</div>' },
+      { line: 'AgentLab is one of my own projects. Writing fixes from scratch, a small model fixed 0 of 10 broken functions. Picking from a ranked menu, it fixed 6 of 10.',
+        html: '<p class="t-h">AgentLab</p><div class="t-dots">' + dots(.42, 'From scratch', 0) + dots(.8, 'Ranked menu', 6, 1) + '</div>' },
+      { line: 'In Incident Room, an agent investigates a simulated outage. Every finding cites a real log line or metric, and an operator approves the fix.',
+        html: '<p class="t-h">Incident Room</p><ol class="t-flow"><li data-at=".12">Agent investigates</li><li data-at=".5">Finding cites a log line</li><li data-at=".8">Operator approves</li></ol>' },
+      { line: 'That\'s the short version. Ask me anything, or take my resume with you.',
+        html: '<p class="t-h">Where to next?</p><div class="sheet-acts t-end"><button type="button" class="main" data-tour="ask">Ask me something</button><button type="button" data-tour="projects">See my projects</button><a href="resume.pdf" download="Charan-Neelam-Resume.pdf">Download resume</a></div>' }
+    ];
+    TOUR.forEach(function () { segs.appendChild(el('i')); });
+    var at = 0, token = 0, paused = false, waiting = false, ended = false, raf = 0, spent = 0, last = 0, shown = 0;
+    function icon() {
+      play.className = 'tour-c main ' + (ended ? 'again' : paused ? 'paused' : 'playing');
+      play.setAttribute('aria-label', ended ? 'Play the tour again' : paused ? 'Play' : 'Pause');
+    }
+    /* used only when there is no recording to measure: about how long the line takes to say */
+    function guess() { return TOUR[at].line.length * 62; }
+    function paint(f) {
+      shown = Math.max(shown, Math.min(1, f));
+      Array.prototype.forEach.call(segs.children, function (s, k) { s.style.setProperty('--f', k < at ? 1 : k > at ? 0 : shown.toFixed(3)); });
+      Array.prototype.forEach.call(stage.querySelectorAll('[data-at]'), function (n) { if (shown >= +n.getAttribute('data-at')) n.classList.add('in'); });
+    }
+    function tick(now) {
+      raf = requestAnimationFrame(tick);
+      if (!paused && !waiting) spent += Math.min(100, now - last);
+      last = now;
+      var p = voice.progress();
+      paint(p === null ? Math.min(.97, spent / guess()) : p);
+    }
+    function halt() { cancelAnimationFrame(raf); raf = 0; }
+    function scene(i) {
+      at = i; shown = 0; spent = 0; waiting = false; ended = false; paused = false;
+      var id = ++token, s = TOUR[i];
+      stage.innerHTML = '<div class="t-scene">' + s.html + '</div>';
+      cap.textContent = s.line; step.textContent = (i + 1) + ' of ' + TOUR.length;
+      prev.disabled = i === 0; next.disabled = i === TOUR.length - 1;
+      icon(); paint(0); halt(); last = performance.now(); raf = requestAnimationFrame(tick);
+      voice.say(s.line, null, 'en', null, function () {
+        if (id !== token) return;
+        /* with no voice at all the line would end at once, so leave time to read it */
+        setTimeout(function () {
+          if (id !== token) return;
+          paint(1); waiting = true;
+          if (!paused) advance();
+        }, spent < guess() * .4 ? guess() - spent : 250);
+      });
+    }
+    function advance() {
+      if (at < TOUR.length - 1) scene(at + 1);
+      else { ended = true; halt(); paint(1); icon(); }
+    }
+    function toggle() {
+      if (ended) { scene(0); return; }
+      paused = !paused; icon();
+      if (paused) voice.pause(); else if (waiting) advance(); else voice.resume();
+    }
+    function open(from) {
+      opener = from || go; root.hidden = false; root.classList.remove('closing'); doc.body.style.overflow = 'hidden';
+      voice.unlock(); scene(0); play.focus({ preventScroll: true });
+    }
+    var opener = null;
+    function close(silent) {
+      if (root.hidden || root.classList.contains('closing')) return;
+      token++; halt(); voice.stop(); root.classList.add('closing');
+      setTimeout(function () {
+        root.hidden = true; root.classList.remove('closing'); stage.innerHTML = ''; doc.body.style.overflow = '';
+        if (!silent && opener && opener.offsetParent) opener.focus({ preventScroll: true });
+      }, REDUCED ? 0 : 150);
+    }
+    go.addEventListener('click', function () { open(go); });
+    play.addEventListener('click', toggle);
+    prev.addEventListener('click', function () { if (at) scene(at - 1); if (prev.disabled) play.focus(); });
+    next.addEventListener('click', function () { if (at < TOUR.length - 1) scene(at + 1); if (next.disabled) play.focus(); });
+    $('tour-x').addEventListener('click', function () { close(); });
+    $('tour-scrim').addEventListener('click', function () { close(); });
+    stage.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tour]'); if (!b) return;
+      close(true);
+      if (b.getAttribute('data-tour') === 'projects') ask('Show me your projects'); else input.focus();
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (root.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+      else if (e.key === 'Tab') {
+        var f = Array.prototype.filter.call(panel.querySelectorAll('button:not(:disabled),a[href]'), function (n) { return n.offsetParent !== null; });
+        var a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && doc.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && doc.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    });
+    window.PlayTour = open;
   })();
 
   /* ?q= opens the chat with a question already asked */
