@@ -593,6 +593,33 @@ span.src{cursor:default}
 /* the little drawings on project cards keep their own look */
 .cover .chip::before,.cover .chip::after{content:none}
 
+/* ---------- flagship project ---------- */
+.flag{display:inline-flex!important;align-items:center;width:max-content;height:24px;padding:0 10px;margin:0 0 8px!important;border-radius:999px;font-size:12px!important;font-weight:600;color:#4c2fd0!important;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(222,214,255,.75));box-shadow:inset 0 1px 1px #fff,inset 0 -4px 6px -4px rgba(124,92,255,.4),0 0 0 .5px rgba(76,47,208,.35)}
+.p-stats{display:flex;flex-wrap:wrap;gap:8px 26px}
+.p-stats b{display:block;font-size:22px!important;font-weight:650!important;letter-spacing:-.04em!important;line-height:1.1;color:var(--ink)}
+.card .p-stats span,.p-stats span{display:block!important;margin-top:3px;font-size:12.5px;color:var(--ink2)!important}
+.sheet .p-stats{margin:4px 0 12px}.sheet .p-stats b{font-size:28px!important}
+.sheet .fine-print{font-size:13.5px}
+.card.lead{grid-column:1/-1;grid-template:auto/minmax(0,1.32fr) minmax(0,1fr);align-items:center;border-radius:24px;padding:8px}
+.card.lead .cover{border-radius:17px}
+.card.lead>div:last-child{padding:10px 14px 10px 20px}
+.card.lead>div:last-child>b{font-size:24px;letter-spacing:-.035em;line-height:1.1}
+.card.lead p{margin:6px 0 14px;font-size:14px;line-height:1.45;color:var(--ink2);font-weight:400}
+.card.lead .meta{margin-top:14px}
+.card.lead .p-stats{flex-wrap:nowrap;gap:16px}.card.lead .p-stats span{font-size:12px;line-height:1.35}.card.lead .p-stats b{white-space:nowrap}
+@media (max-width:720px){.card.lead{grid-template:auto auto/minmax(0,1fr)}.card.lead>div:last-child{padding:12px 10px 8px}.card.lead p{margin-bottom:12px}}
+.cover .rp-l{position:absolute;height:auto;background:rgba(60,70,120,.2);box-shadow:none}
+.cover .rp-no{opacity:0;animation:rp-no 6s ease infinite}
+.cover .rp-ok{animation:rp-ok 6s cubic-bezier(.16,1,.3,1) infinite}
+.cover .rp-v{animation:rp-v 6s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes rp-no{0%{opacity:0;transform:scale(.4)}6%,44%{opacity:1;transform:none}48%,100%{opacity:0;transform:scale(.6)}}
+@keyframes rp-ok{0%,46%{opacity:0;transform:scale(.3)}52%{opacity:1;transform:scale(1.15)}56%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes rp-v{0%,60%{opacity:0;transform:translateY(20%)}68%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.t-meter{height:10px;max-width:300px;margin:22px auto 0;border-radius:10px;background:rgba(20,20,40,.1);overflow:hidden}
+.t-meter i{display:block;height:100%;width:93.3%;border-radius:10px;background:linear-gradient(90deg,#7c5cff,#5b8cff);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s .15s var(--out)}
+.t-meter.in i{transform:none}
+@media (prefers-reduced-motion:reduce){.t-meter i{transition:none;transform:none}}
+
 /* solid surfaces where glass can't blur, or the visitor asked for less transparency (kept last so they win) */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .pill,.box,.act,.spot-panel,.bubble-b,.card,.chip,.src,.lg,.greet,.sheet-panel,.sheet-x,.sheet-acts a:not(.main),.sheet-acts button{background:rgba(255,255,255,.94)}

@@ -12,6 +12,23 @@
   function blobs(a, b, c) { a = WASH[0]; b = WASH[1]; c = WASH[2]; return '<i class="cv-blob" style="--c:' + a + ';left:-18%;top:-30%"></i><i class="cv-blob b2" style="--c:' + b + ';left:48%;top:10%"></i><i class="cv-blob b3" style="--c:' + c + ';left:14%;top:52%"></i>'; }
 
   var SCENES = {
+    /* one patch, and the same tests before and after it: red marks turn green once the edit lands */
+    'RepoPilot': ['#f7f7f9', function () {
+      var s = blobs();
+      s += Tx(16, 12, 'Same tests, before and after the patch', 'h');
+      var rows = '', W = [64, 82, 70, 74, 52, 60];
+      for (var i = 0; i < 6; i++) rows += '<span class="row' + (i === 2 ? ' del' : i === 3 ? ' add' : '') + '"><u>' + (40 + (i > 2 ? i - 1 : i)) + '</u><i class="ln" style="width:' + W[i] + '%"></i></span>';
+      s += G('pad pane', 14, 32, 146, 132, '<em class="hd">Patch</em>' + rows);
+      s += G('plate', 172, 32, 134, 92);
+      s += Tx(184, 41, 'Tests', 's b');
+      for (var k = 0; k < 4; k++) {
+        var y = 64 + k * 16, d = 'animation-delay:' + (k * .14) + 's';
+        s += '<i class="ln rp-l" style="' + box(204, y - 2.5, 62 + (k * 23) % 34, 5) + '"></i>';
+        s += '<i class="mark no rp-no" style="' + box(184, y - 6, 12, 12) + d + '">✕</i><i class="mark ok rp-ok" style="' + box(184, y - 6, 12, 12) + d + '">✓</i>';
+      }
+      s += G('pill rp-v', 172, 134, 134, 30, '98 of 105 verified');
+      return s;
+    }],
     'AgentLab': ['#f7f7f9', function () {
       var s = blobs('rgba(160,125,255,.75)', 'rgba(255,150,210,.6)', 'rgba(130,200,255,.6)');
       s += G('pad', 14, 18, 132, 144, '<b class="dots"><i></i><i></i><i></i></b>' + lines([78, 56, 86, 64, 90, 48, 70], [0, 0, 0, 0, 'bug']) + '<em>WASM sandbox, no network</em>');

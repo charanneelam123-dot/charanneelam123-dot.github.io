@@ -21,6 +21,8 @@
   var GH = 'https://github.com/charanneelam123-dot/';
 
   var PROJECTS = [
+    { name: 'RepoPilot', flagship: true, ids: ['rp-what', 'rp-result', 'rp-how'], how: 'rp-how', img: 'a/repopilot.jpg', demo: 'https://charanneelam123-dot.github.io/RepoPilot/', video: 'https://charanneelam123-dot.github.io/RepoPilot/walkthrough.mp4', code: GH + 'RepoPilot',
+      blurb: 'An agent that fixes real Python bugs, then checks the fix with the same tests.', stats: [['98 of 105', 'bugs fixed and verified'], ['12', 'open-source projects']] },
     { name: 'AgentLab', ids: ['al-what', 'al-how'], img: 'a/agentlab.jpg', demo: 'agentlab/', code: GH + 'agentlab' },
     { name: 'Agentic Platform', ids: ['ap-what', 'ap-how', 'ap-refuse'], img: 'a/agentic.jpg', demo: 'https://enterprise-agentic-platform-s0cj.onrender.com', code: GH + 'enterprise-agentic-platform' },
     { name: 'Financial Document Intelligence', ids: ['fdi-what', 'fdi-how'], img: 'a/findoc.jpg', demo: 'https://financial-document-intelligence-o3k2.onrender.com', code: GH + 'financial-document-intelligence' },
@@ -46,10 +48,10 @@
   var STARTERS = [
     { b: 'Tell me about yourself', s: 'Role, focus and background' },
     { b: 'What have you built at Capital One?', s: 'RAG, agents and serving at scale' },
-    { b: 'Show me your projects', s: 'Seven open-source builds' },
+    { b: 'Show me your projects', s: 'Eight open-source builds' },
     { b: 'How do you evaluate LLMs?', s: 'Answer and citation, scored together' }
   ];
-  var POOL = ['What are your skills?', 'Tell me about AgentLab', 'How do you evaluate LLMs?', 'Tell me about your retrieval benchmark', 'What have you built at Capital One?', 'Tell me about Incident Room', 'How can I reach you?'];
+  var POOL = ['Tell me about RepoPilot', 'What are your skills?', 'Tell me about AgentLab', 'How do you evaluate LLMs?', 'Tell me about your retrieval benchmark', 'What have you built at Capital One?', 'Tell me about Incident Room', 'How can I reach you?'];
 
   /* ---------- data and model ---------- */
   var idxP = null, pass = {};
@@ -118,7 +120,7 @@
   }
   function projectsOverview() {
     var a = { paras: [textOf('proj-count'), 'Pick any one and I\'ll walk you through it.'], sources: [srcOf('proj-count')], cards: PROJECTS.slice(), ids: ['proj-count'], mode: 'notes' };
-    a.follow = ['Tell me about AgentLab', 'Tell me about Incident Room', 'Tell me about Agentic Platform'];
+    a.follow = ['Tell me about RepoPilot', 'Tell me about Incident Room', 'Tell me about Agentic Platform'];
     return a;
   }
   function projectAnswer(pr) {
@@ -137,7 +139,7 @@
   }
   function small(q) {
     if (/^(hi+|hello|hey+|yo|hiya|good (morning|afternoon|evening))\b[ !.?]*$/.test(q))
-      return { paras: ['Hi! I\'m Charan. Ask me anything about my work: retrieval and RAG, agents, evaluation, or any of my seven projects.'], follow: STARTERS.slice(0, 3).map(function (s) { return s.b; }) };
+      return { paras: ['Hi! I\'m Charan. Ask me anything about my work: retrieval and RAG, agents, evaluation, or any of my eight projects.'], follow: STARTERS.slice(0, 3).map(function (s) { return s.b; }) };
     if (/\b(resume|resumes|cv|curriculum vitae)\b/.test(q))
       return { paras: ['Sure, here\'s my resume as a PDF: resume.pdf'], follow: ['Give me the recruiter summary', 'How can I reach you?'] };
     if (/^(thanks|thank you|thx|ty|cheers)\b/.test(q))
@@ -314,21 +316,32 @@
     var m = /Built with ([^;]+?)(?:;|\.\s|\.$)/.exec(text || ''); if (!m) return [];
     return m[1].split(/,\s*|\s+and\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
   }
+  function statsOf(pr) {
+    var w = el('div', 'p-stats');
+    pr.stats.forEach(function (s) { var d = el('div'); d.appendChild(el('b', '', s[0])); d.appendChild(el('span', '', s[1])); w.appendChild(d); });
+    return w;
+  }
   function openSheet(pr, from) {
     var sh = $('sheet'), panel = $('sheet-panel'), body = $('sheet-body');
-    var what = pass[pr.ids[0]], how = pass[pr.ids[1]];
+    var what = pass[pr.ids[0]], how = pass[pr.how || pr.ids[1]];
     var lead = what ? what.text.replace(/^[^:]+:\s*/, '').replace(/\s*Built with[\s\S]*$/, '') : '';
     var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); }; lead = cap(lead);
     $('sheet-img').src = pr.img; $('sheet-img').alt = 'Screenshot of ' + pr.name;
     body.innerHTML = ''; var wrap = el('div', 'sheet-in');
+    if (pr.flagship) wrap.appendChild(el('span', 'flag', 'Flagship project'));
     var h = el('h2', '', pr.name); h.id = 'sheet-h'; wrap.appendChild(h);
     if (lead) wrap.appendChild(el('p', '', lead));
+    if (pr.stats) {
+      wrap.appendChild(statsOf(pr));
+      var res = pass[pr.ids[1]]; if (res) wrap.appendChild(el('p', 'fine-print', res.text.replace(/^[^:]+:\s*/, '')));
+    }
     if (how) { wrap.appendChild(el('div', 'lab', 'How it works')); wrap.appendChild(el('p', '', how.text)); }
     var tech = techOf(what && what.text);
     if (tech.length) { wrap.appendChild(el('div', 'lab', 'Built with')); var tw = el('div', 'sheet-tech'); tech.forEach(function (x) { tw.appendChild(el('span', '', cap(x))); }); wrap.appendChild(tw); }
     var acts = el('div', 'sheet-acts');
     if (pr.demo) { var d = el('a', 'main', 'Open the live demo ↗'); d.href = pr.demo; if (/^https/.test(pr.demo)) { d.target = '_blank'; d.rel = 'noopener'; } acts.appendChild(d); }
     var cd = el('a', pr.demo ? '' : 'main', 'View the code ↗'); cd.href = pr.code; cd.target = '_blank'; cd.rel = 'noopener'; acts.appendChild(cd);
+    if (pr.video) { var vd = el('a', '', 'Watch the walkthrough ↗'); vd.href = pr.video; vd.target = '_blank'; vd.rel = 'noopener'; acts.appendChild(vd); }
     var ak = el('button', '', 'Ask about it'); ak.type = 'button';
     ak.addEventListener('click', function () { closeSheet(true); ask('Tell me about ' + pr.name); });
     acts.appendChild(ak); wrap.appendChild(acts); body.appendChild(wrap);
@@ -379,8 +392,11 @@
         /* the grid gets an animated cover; a single project keeps its real screenshot */
         var img = a.cards.length > 1 && window.ProjectCover ? window.ProjectCover(pr.name) : null;
         if (!img) { img = el('img'); img.src = pr.img; img.alt = ''; img.loading = 'lazy'; img.width = 320; img.height = 180; }
-        var d = el('div'); d.appendChild(el('b', '', pr.name));
-        if (a.cards.length > 1) { var meta = el('span'); if (pr.demo) meta.appendChild(el('span', '', 'Live demo')); meta.appendChild(el('span', '', 'Code')); d.appendChild(meta); } c.appendChild(img); c.appendChild(d); cards.appendChild(c);
+        var d = el('div'), lead = pr.flagship && a.cards.length > 1;
+        if (lead) { c.classList.add('lead'); d.appendChild(el('span', 'flag', 'Flagship project')); }
+        d.appendChild(el('b', '', pr.name));
+        if (lead) { d.appendChild(el('p', '', pr.blurb)); d.appendChild(statsOf(pr)); }
+        if (a.cards.length > 1) { var meta = el('span', 'meta'); if (pr.demo) meta.appendChild(el('span', '', 'Live demo')); meta.appendChild(el('span', '', 'Code')); d.appendChild(meta); } c.appendChild(img); c.appendChild(d); cards.appendChild(c);
       });
       b.body.appendChild(cards);
       if (a.cards.length === 1) {
@@ -507,7 +523,7 @@
   });
 
   /* ---------- suggested questions under the box (like ChatGPT / Claude): openers first, then follow-ups that fit the last answer ---------- */
-  var OPENERS = ['What have you built at Capital One?', 'Can a small model pick the right Python patch?', 'How do you evaluate LLMs?', 'What are your skills?', 'Tell me about your retrieval benchmark', 'Tell me about Incident Room'];
+  var OPENERS = ['What have you built at Capital One?', 'Tell me about RepoPilot', 'Can a small model pick the right Python patch?', 'How do you evaluate LLMs?', 'What are your skills?', 'Tell me about your retrieval benchmark', 'Tell me about Incident Room'];
   var SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
   function setSuggest(list) {
     var row = $('suggest'); if (!row) return;
@@ -559,15 +575,16 @@
       [/(\d+(?:\.\d+)?) ms\b/g, '$1 milliseconds'], [/\bp95\b/g, '95th percentile'],
       [/(\d+) TB\b/g, '$1 terabyte'],
       [/(\d+) of (\d+)/g, '$1 out of $2'],
-      [/\bAI\/ML\b/g, 'A I and M L'], [/\bCI\/CD\b/g, 'C I C D'],
+      [/\bRepoPilot\b/g, 'Repo Pilot'], [/\bGPT-6\.3\b/g, 'G P T 6 point 3'],
+      [/\bAI\/ML\b/g, 'AI and ML'], [/\bCI\/CD\b/g, 'C I C D'],
       [/\bM\.S\./g, 'Master’s'], [/\bB\.Tech\b/g, 'B Tech'],
       [/\bRAG\b/g, 'rag'], [/\bLLMs\b/g, 'L L Ms'], [/\bLLM\b/g, 'L L M'],
-      [/\bFastAPI\b/g, 'Fast A P I'], [/\bPySpark\b/g, 'Pie Spark'], [/\bSQLite\b/g, 'S Q Lite'],
+      [/\bFastAPI\b/g, 'Fast API'], [/\bPySpark\b/g, 'Pie Spark'], [/\bSQLite\b/g, 'S Q Lite'],
       [/\bPostgreSQL\b/g, 'Postgres'], [/\bMongoDB\b/g, 'Mongo D B'], [/\bLangGraph\b/g, 'Lang Graph'],
-      [/\bXGBoost\b/g, 'X G Boost'], [/\bMLflow\b/g, 'M L flow'], [/\bMLOps\b/g, 'M L Ops'], [/\bML\b/g, 'M L'], [/ --now\b/g, ' now'],
+      [/\bXGBoost\b/g, 'X G Boost'], [/\bMLflow\b/g, 'M L flow'], [/\bMLOps\b/g, 'M L Ops'], [/ --now\b/g, ' now'],
       [/\bTF-IDF\b/g, 'T F I D F'], [/\bBM25\b/g, 'B M 25'], [/\bLlama 3\.2\b/g, 'Llama 3 point 2'],
       [/\s*\(Wasmtime\)/g, ', using Wasmtime,'], [/\barXiv\b/g, 'archive'], [/\bXIMAX\b/g, 'Zy-max'],
-      [/\bREST\b/g, 'rest'], [/\bAPI\b/g, 'A P I'], [/\bF2\b/g, 'F 2'], [/\bUS\b/g, 'U S'],
+      [/\bREST\b/g, 'rest'], [/\bF2\b/g, 'F 2'], [/\bUS\b/g, 'U S'],
       [/\s*\(([^)]*)\)/g, ', $1,'], [/:\s/g, ', '], [/;\s/g, '. '], [/\s+/g, ' ']
     ];
     function speakable(s) { SAY.forEach(function (r) { s = s.replace(r[0], r[1]); }); return s.trim(); }
@@ -952,6 +969,7 @@
       topic: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
       note: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>',
       /* project icons: a small glyph for what each one does, on a liquid-glass tile (no screenshots) */
+      'p:RepoPilot': '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M8.2 6H13a4 4 0 0 1 4 4v1"/><path d="M13.5 16.5l2.5 2.5 4.5-5"/></svg>',
       'p:AgentLab': '<svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg>',
       'p:Agentic Platform': '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/><path d="M12 5v3M10.5 6.5L12 5l1.5 1.5"/></svg>',
       'p:Financial Document Intelligence': '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg>',
@@ -963,7 +981,7 @@
     };
     var BASE = [{ g: 'Quick', t: 'One-minute tour', s: 'My work, spoken with captions', run: function () { window.PlayTour(btn); }, ic: 'play' },
       { g: 'Quick', t: 'Recruiter summary', s: 'The short version of my work', q: 'Give me the recruiter summary', ic: 'ask' },
-      { g: 'Quick', t: 'All projects', s: 'Seven open-source projects', q: 'Show me your projects', ic: 'ask' },
+      { g: 'Quick', t: 'All projects', s: 'Eight open-source projects', q: 'Show me your projects', ic: 'ask' },
       { g: 'Quick', t: 'How to reach me', s: 'Email, LinkedIn and GitHub', q: 'How can I reach you?', ic: 'ask' }]
       .concat(PROJECTS.map(function (p) { return { g: 'Projects', t: p.name, s: p.demo ? 'Live demo and code' : 'Code on GitHub', q: 'Tell me about ' + p.name, ic: 'p:' + p.name, glass: 1 }; }))
       .concat(TOPICS.filter(function (x) { return x.label !== 'Recruiter' && x.label !== 'Contact'; })
@@ -1187,10 +1205,6 @@
     var panel = $('tour-panel'), segs = $('tour-segs'), stage = $('tour-stage'), cap = $('tour-cap'), play = $('tour-play'), prev = $('tour-prev'), next = $('tour-next'), step = $('tour-step');
     function stat(at, big, small) { return '<div class="ts" data-at="' + at + '"><b>' + big + '</b><span>' + small + '</span></div>'; }
     function bar(at, label, val, w, hi) { return '<div class="tb' + (hi ? ' hi' : '') + '" data-at="' + at + '" style="--w:' + w + '%"><span>' + label + '</span><i></i><b>' + val + '</b></div>'; }
-    function dots(at, label, n, hi) {
-      var d = ''; for (var k = 0; k < 10; k++) d += '<i' + (k < n ? ' class="y"' : '') + '></i>';
-      return '<div class="td' + (hi ? ' hi' : '') + '" data-at="' + at + '"><span>' + label + '</span><p aria-hidden="true">' + d + '</p><b>' + n + ' of 10</b></div>';
-    }
     /* data-at: how far into the line (0 to 1) each number is spoken, so it appears as it is said */
     var TOUR = [
       { line: 'Hi, I\'m Charan. I build AI systems that answer from real documents and show the source for each answer.',
@@ -1199,8 +1213,8 @@
         html: '<p class="t-h">Capital One</p><div class="t-stats">' + stat(.5, '100K+', 'documents') + stat(.82, '&lt; 2 s', 'per answer') + '</div>' },
       { line: 'My services there run at 5K+ requests per second, and I cut latency from 450 ms to 180 ms.',
         html: '<p class="t-h">Service latency</p><div class="t-bars">' + bar(.55, 'Before', '450 ms', 100) + bar(.78, 'After', '180 ms', 40, 1) + '</div><div class="t-note" data-at=".2">5K+ requests per second</div>' },
-      { line: 'AgentLab is one of my own projects. Writing fixes from scratch, a small model fixed 0 of 10 broken functions. Picking from a ranked menu, it fixed 6 of 10.',
-        html: '<p class="t-h">AgentLab</p><div class="t-dots">' + dots(.42, 'From scratch', 0) + dots(.8, 'Ranked menu', 6, 1) + '</div>' },
+      { line: 'My flagship project is RepoPilot, an agent that fixes real Python bugs. I tested it on 105 bugs from 12 open-source projects, and 98 were fixed and verified.',
+        html: '<p class="t-h">RepoPilot</p><div class="ts" data-at=".72"><b>98 of 105</b><span>real bugs fixed and verified</span></div><div class="t-meter" data-at=".72"><i></i></div><div class="t-note" data-at=".6">12 open-source Python projects</div>' },
       { line: 'In Incident Room, an agent investigates a simulated outage. Every finding cites a real log line or metric, and an operator approves the fix.',
         html: '<p class="t-h">Incident Room</p><ol class="t-flow"><li data-at=".12">Agent investigates</li><li data-at=".5">Finding cites a log line</li><li data-at=".8">Operator approves</li></ol>' },
       { line: 'That\'s the short version. Ask me anything, or take my resume with you.',
