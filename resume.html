@@ -53,6 +53,7 @@ ul.pts li::marker{color:var(--ac-ink)}
 
 .projects{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.3rem;margin:0;padding:0;list-style:none}
 .projects li{line-height:1.32}
+.projects .flag{grid-column:1/-1}
 .projects b{font-weight:normal;font-variation-settings:"wght" 740,"wdth" 88}
 .projects .st{display:block;font-family:var(--mono);font-size:9pt;color:var(--mute);margin-top:.08rem}
 .projects a{text-decoration:none}
@@ -85,6 +86,16 @@ dl.skills dd{margin:0}
   .bar{display:none}
   .sheet{max-width:none;width:8.5in;height:11in;margin:0;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{text-decoration:none}
+  .sheet{font-size:9.1pt;line-height:1.32;padding-top:.42in;padding-bottom:.36in}
+  .sheet::before{top:.42in;bottom:.36in}
+  h1{font-size:25pt}
+  .summary{font-size:9.8pt;margin-top:.45rem}
+  h2{margin:.6rem 0 .28rem}
+  .job{margin-bottom:.35rem}
+  .lead{margin-bottom:.25rem}
+  .projects{gap:.28rem 1.3rem}
+  .projects li{line-height:1.27}
+  .projects .st{font-size:8.2pt;margin-top:0}
   .contact,h2,.when{font-size:8.3pt}   /* print keeps the one-page sheet; screen uses 9pt (12px) */
 }
 @media (prefers-reduced-motion:reduce){
@@ -139,8 +150,9 @@ dl.skills dd{margin:0}
 
   <section aria-labelledby="h-proj">
     <h2 id="h-proj">Projects</h2>
-    <p class="lead">Seven featured open-source projects:</p>
+    <p class="lead">Eight featured open-source projects:</p>
     <ul class="projects">
+      <li class="flag"><a href="https://charanneelam123-dot.github.io/RepoPilot/"><b>RepoPilot</b></a> (flagship): an agent that repairs Python bugs from a public GitHub issue. It reproduces the failing tests in Docker, proposes a patch, reruns the same tests and waits for human approval. Final evaluation: 98 of 105 bugs across 12 open-source projects fixed and verified (80 in the first run, before environment fixes and retries; patches by GPT-6.3 Astra).<span class="st">LangGraph, FastAPI, Docker, Ollama, live demo</span></li>
       <li><a href="https://github.com/charanneelam123-dot/enterprise-agentic-platform"><b>Agentic Platform</b></a>: ten LangGraph workflows that checkpoint before human review and refuse to run the same decision twice.<span class="st">LangGraph, FastAPI, SQLite, live demo</span></li>
       <li><a href="https://github.com/charanneelam123-dot/financial-document-intelligence"><b>Financial Document Intelligence</b></a>: filtered retrieval and reranking over company disclosures, with the source behind every answer.<span class="st">FastAPI, TF-IDF, reranking, live demo</span></li>
       <li><a href="https://github.com/charanneelam123-dot/incident-room"><b>Incident Room</b></a>: an agent investigates a simulated outage. Every finding cites a real log line or metric, and an operator approves the fix.<span class="st">Python, tool calling, 29 tests</span></li>
@@ -159,7 +171,7 @@ dl.skills dd{margin:0}
     <dl class="skills">
       <dt>Retrieval and RAG</dt><dd>Vertex AI, BM25, TF-IDF, reranking, citations</dd>
       <dt>Agents</dt><dd>LangGraph, tool calling, human-in-the-loop checkpoints</dd>
-      <dt>Backend and serving</dt><dd>Python, FastAPI, Kubernetes, PostgreSQL, MongoDB, CI/CD</dd>
+      <dt>Backend and serving</dt><dd>Python, FastAPI, Docker, Kubernetes, PostgreSQL, MongoDB, CI/CD</dd>
       <dt>Data pipelines</dt><dd>PySpark, Kafka, Delta Lake</dd>
       <dt>ML and evaluation</dt><dd>XGBoost, MLflow, Ollama, Llama 3.2, OpenTelemetry</dd>
     </dl>
